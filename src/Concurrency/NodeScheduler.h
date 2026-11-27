@@ -27,6 +27,7 @@
 #include <shared_mutex>
 
 #include "../Core/EventBus.h"
+#include "../Core/RefObject.h"
 #include "WorkContractGroup.h"
 #include "WorkGraphTypes.h"
 
@@ -324,7 +325,13 @@ public:
      * @endcode
      */
     bool hasCapacity() const {
-        return _contractGroup->activeCount() < _contractGroup->capacity();
+        RefObject<WorkContractGroup> group = _contractGroup.lock();
+
+        if (!group) {
+            return false;
+        }
+
+        return group->activeCount() < group->capacity();
     }
 
     /**
@@ -344,9 +351,20 @@ public:
      * @endcode
      */
     size_t getAvailableCapacity() const {
-        size_t active = _contractGroup->activeCount();
-        size_t capacity = _contractGroup->capacity();
-        return (active < capacity) ? (capacity - active) : 0;
+        RefObject<WorkContractGroup> group = _contractGroup.lock();
+
+        if (!group) {
+            return 0;
+        }
+
+        size_t active = group->activeCount();
+        size_t capacity = group->capacity();
+
+        if (active >= capacity) {
+            return 0;
+        }
+
+        return capacity - active;
     }
 
     /**
@@ -477,7 +495,7 @@ public:
     }
 
 private:
-    WorkContractGroup* _contractGroup;  ///< Where we schedule work (not owned)
+    WeakRef<WorkContractGroup> _contractGroup;  ///< Where we schedule work (not owned)
     const WorkGraph* _graph;            ///< Graph we're scheduling for (not owned)
     Core::EventBus* _eventBus;          ///< Optional event system for notifications
     Config _config;                     ///< Scheduler configuration

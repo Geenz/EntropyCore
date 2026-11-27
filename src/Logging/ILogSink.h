@@ -48,6 +48,18 @@ namespace Logging
  */
 class ILogSink
 {
+    friend class Logger;
+
+private:
+    virtual bool writesOnOutputThread() const {
+        return false;
+    }
+
+    void writeAccepted(const LogEntry& entry);
+
+protected:
+    bool wasAccepted(const LogEntry& entry) const;
+
 public:
     virtual ~ILogSink() = default;
 

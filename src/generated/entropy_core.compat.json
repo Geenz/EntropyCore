@@ -1,0 +1,4276 @@
+{
+  "format_version": 1,
+  "name": "entropy_core",
+  "records": [
+    {
+      "qualified": "EntropyEngine::Core::EntropyService",
+      "declaration": "record:EntropyEngine::Core::EntropyService",
+      "id": "307bef635922b32b",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "id() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "name() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "typeId() const",
+          "return": "::EntropyEngine::Core::TypeSystem::TypeID",
+          "canonical_return": "::EntropyEngine::Core::TypeSystem::TypeID",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "version() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "dependsOnTypes() const",
+          "return": "::std::vector< ::EntropyEngine::Core::TypeSystem::TypeID>",
+          "canonical_return": "::std::vector< ::EntropyEngine::Core::TypeSystem::TypeID>",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "dependsOn() const",
+          "return": "::std::vector<std::string>",
+          "canonical_return": "::std::vector<std::string>",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "load()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "start()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "stop()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "unload()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~EntropyService()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry",
+      "declaration": "record:EntropyEngine::Core::EntropyServiceRegistry",
+      "id": "172bf3175428d5ac",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::NodeHandle",
+      "declaration": "record:EntropyEngine::Core::Graph::AcyclicNodeHandle",
+      "id": "8beba8713d08ea9f",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "classHash() const",
+          "return": "uint64_t",
+          "canonical_return": "uint64_t",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~AcyclicNodeHandle()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle",
+      "declaration": "record:EntropyEngine::Core::Concurrency::WorkContractHandle",
+      "id": "b408ff925f961073",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "classHash() const",
+          "return": "uint64_t",
+          "canonical_return": "uint64_t",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "toString() const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~WorkContractHandle()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup",
+      "declaration": "record:EntropyEngine::Core::Concurrency::WorkContractGroup",
+      "id": "a4ad6be2a636c7cc",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "classHash() const",
+          "return": "uint64_t",
+          "canonical_return": "uint64_t",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "toString() const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "debugString() const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "description() const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~WorkContractGroup()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph",
+      "declaration": "record:EntropyEngine::Core::Concurrency::WorkGraph",
+      "id": "d8d3fb394cc0abe9",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "~WorkGraph()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService",
+      "declaration": "record:EntropyEngine::Core::Concurrency::WorkService",
+      "id": "1623740dbede9afe",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "id() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "name() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "version() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "typeId() const",
+          "return": "::EntropyEngine::Core::TypeSystem::TypeID",
+          "canonical_return": "::EntropyEngine::Core::TypeSystem::TypeID",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "dependsOnTypes() const",
+          "return": "::std::vector< ::EntropyEngine::Core::TypeSystem::TypeID>",
+          "canonical_return": "::std::vector< ::EntropyEngine::Core::TypeSystem::TypeID>",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "dependsOn() const",
+          "return": "::std::vector<std::string>",
+          "canonical_return": "::std::vector<std::string>",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "load()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "unload()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "start()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "stop()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "notifyWorkAvailable(WorkContractGroup *)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::Concurrency::WorkContractGroup*"
+          ]
+        },
+        {
+          "signature_key": "notifyWorkAvailableFor(WorkContractGroup *, ExecutionType, uint32_t)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::Concurrency::WorkContractGroup*",
+            "::EntropyEngine::Core::Concurrency::ExecutionType",
+            "uint32_t"
+          ]
+        },
+        {
+          "signature_key": "notifyGroupDestroyed(WorkContractGroup *)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::Concurrency::WorkContractGroup*"
+          ]
+        },
+        {
+          "signature_key": "notifyMainThreadWorkAvailable(WorkContractGroup *)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::Concurrency::WorkContractGroup*"
+          ]
+        },
+        {
+          "signature_key": "~WorkService()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateChangeStamp",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "22e650a852e00b5b",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDone",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "aa41c68e0d97648c",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateMetadata",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "446424d070fbed09",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIReadStream",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "4e4fd08d4a7714cb",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWatch",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "1525a1d6cb9f1396",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWriteStream",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "973a71ffc733957a",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDirectoryEntries",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "a9a8a42b1cc9cccd",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateBytes",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "edba6f8890a9c84f",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateCount",
+      "declaration": "record:EntropyEngine::Core::Concurrency::OperationState",
+      "id": "53e5f1f73e4dfc13",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "fail(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "finishCancelled(EntropyEngine::Core::FileSystem::FileErrorInfo)",
+          "return": "bool",
+          "canonical_return": "bool",
+          "canonical_parameters": [
+            "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+          ]
+        },
+        {
+          "signature_key": "~OperationState()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "8d5b0b6d78fcc4cc",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "316233c8e4a2549e",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "5c8ad577e1405dd7",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "7954d43c2ccc9908",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "8aeab946c43d0396",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "e1fb98b079831e5f",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "5265c72d403ac46a",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "a879f6e149df4ede",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "f76628cafb546a5e",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "556ecce3b09991e5",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "cc203ff43ada68b9",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "2f27fb62dd1a2772",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "de2b28613bb1bb5e",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount",
+      "declaration": "record:EntropyEngine::Core::Concurrency::Operation",
+      "id": "77fd0ec679d87e7a",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::PageToken",
+      "declaration": "record:EntropyEngine::Core::FileSystem::PageToken",
+      "id": "9220ec4fae1285f8",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IReadStream",
+      "declaration": "record:EntropyEngine::Core::FileSystem::IReadStream",
+      "id": "0fd476172d0a6e6f",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "read(std::span<uint8_t>, Completion<uint64_t>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::std::span<uint8_t>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "~IReadStream()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream",
+      "declaration": "record:EntropyEngine::Core::FileSystem::IWriteStream",
+      "id": "4a7ad1c0129ebe8e",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "write(std::vector<uint8_t>, Completion<uint64_t>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::std::vector<uint8_t>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "finish(Completion<ChangeStamp>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "abort(Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "~IWriteStream()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWatch",
+      "declaration": "record:EntropyEngine::Core::FileSystem::IWatch",
+      "id": "0e7bf3a5d5e9f21a",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "stop()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~IWatch()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend",
+      "declaration": "record:EntropyEngine::Core::FileSystem::IBackend",
+      "id": "075623fb1b0c7b29",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "type() const",
+          "return": "std::string_view",
+          "canonical_return": "std::string_view",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "capabilities() const",
+          "return": "::EntropyEngine::Core::FileSystem::Capabilities",
+          "canonical_return": "::EntropyEngine::Core::FileSystem::Capabilities",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "normalizeKey(std::string_view) const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": [
+            "std::string_view"
+          ]
+        },
+        {
+          "signature_key": "readFile(std::string, ReadOptions, Completion<std::vector<uint8_t>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::ReadOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "writeFile(std::string, std::vector<uint8_t>, WriteOptions, Completion<uint64_t>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::vector<uint8_t>",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "replaceFile(std::string, std::vector<uint8_t>, WriteOptions, std::optional<ChangeStamp>, Completion<ChangeStamp>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::vector<uint8_t>",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::optional< ::EntropyEngine::Core::FileSystem::ChangeStamp>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "openRead(std::string, Completion<std::shared_ptr<IReadStream>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "openWrite(std::string, WriteOptions, Completion<std::shared_ptr<IWriteStream>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "getMetadata(std::string, Completion<Metadata>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "setMetadata(std::string, MetadataUpdate, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::MetadataUpdate",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "enumerate(std::string, bool, Completion<std::vector<DirectoryEntry>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "bool",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "remove(std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "rename(std::string, std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "createFolder(std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "copy(std::string, std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "watch(std::string, WatchSink, Completion<std::shared_ptr<IWatch>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::function<void (::EntropyEngine::Core::FileSystem::WatchEvent)>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "~IBackend()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackendHandler",
+      "declaration": "record:EntropyEngine::Core::FileSystem::IBackendHandler",
+      "id": "3f0b32891b3b278f",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "resolve(std::string_view)",
+          "return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+          "canonical_return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+          "canonical_parameters": [
+            "std::string_view"
+          ]
+        },
+        {
+          "signature_key": "~IBackendHandler()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::MemoryBackend",
+      "declaration": "record:EntropyEngine::Core::FileSystem::MemoryBackend",
+      "id": "6aba32ba716262b1",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "type() const",
+          "return": "std::string_view",
+          "canonical_return": "std::string_view",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "capabilities() const",
+          "return": "::EntropyEngine::Core::FileSystem::Capabilities",
+          "canonical_return": "::EntropyEngine::Core::FileSystem::Capabilities",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "normalizeKey(std::string_view) const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": [
+            "std::string_view"
+          ]
+        },
+        {
+          "signature_key": "readFile(std::string, ReadOptions, Completion<std::vector<uint8_t>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::ReadOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "writeFile(std::string, std::vector<uint8_t>, WriteOptions, Completion<uint64_t>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::vector<uint8_t>",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "replaceFile(std::string, std::vector<uint8_t>, WriteOptions, std::optional<ChangeStamp>, Completion<ChangeStamp>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::vector<uint8_t>",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::optional< ::EntropyEngine::Core::FileSystem::ChangeStamp>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "openRead(std::string, Completion<std::shared_ptr<IReadStream>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "openWrite(std::string, WriteOptions, Completion<std::shared_ptr<IWriteStream>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "getMetadata(std::string, Completion<Metadata>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "setMetadata(std::string, MetadataUpdate, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::MetadataUpdate",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "enumerate(std::string, bool, Completion<std::vector<DirectoryEntry>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "bool",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "remove(std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "rename(std::string, std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "createFolder(std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "copy(std::string, std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "watch(std::string, WatchSink, Completion<std::shared_ptr<IWatch>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::function<void (::EntropyEngine::Core::FileSystem::WatchEvent)>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "~MemoryBackend()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::MemoryBackendHandler",
+      "declaration": "record:EntropyEngine::Core::FileSystem::MemoryBackendHandler",
+      "id": "25c09b6804d25397",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "resolve(std::string_view)",
+          "return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+          "canonical_return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+          "canonical_parameters": [
+            "std::string_view"
+          ]
+        },
+        {
+          "signature_key": "~MemoryBackendHandler()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackend",
+      "declaration": "record:EntropyEngine::Core::FileSystem::LocalBackend",
+      "id": "40631350f2d70739",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "type() const",
+          "return": "std::string_view",
+          "canonical_return": "std::string_view",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "capabilities() const",
+          "return": "::EntropyEngine::Core::FileSystem::Capabilities",
+          "canonical_return": "::EntropyEngine::Core::FileSystem::Capabilities",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "normalizeKey(std::string_view) const",
+          "return": "std::string",
+          "canonical_return": "std::string",
+          "canonical_parameters": [
+            "std::string_view"
+          ]
+        },
+        {
+          "signature_key": "readFile(std::string, ReadOptions, Completion<std::vector<uint8_t>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::ReadOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "writeFile(std::string, std::vector<uint8_t>, WriteOptions, Completion<uint64_t>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::vector<uint8_t>",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "replaceFile(std::string, std::vector<uint8_t>, WriteOptions, std::optional<ChangeStamp>, Completion<ChangeStamp>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::vector<uint8_t>",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::optional< ::EntropyEngine::Core::FileSystem::ChangeStamp>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "openRead(std::string, Completion<std::shared_ptr<IReadStream>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "openWrite(std::string, WriteOptions, Completion<std::shared_ptr<IWriteStream>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::WriteOptions",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "getMetadata(std::string, Completion<Metadata>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "setMetadata(std::string, MetadataUpdate, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::EntropyEngine::Core::FileSystem::MetadataUpdate",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "enumerate(std::string, bool, Completion<std::vector<DirectoryEntry>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "bool",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "remove(std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "rename(std::string, std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "createFolder(std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "copy(std::string, std::string, Completion<Done>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "std::string",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "watch(std::string, WatchSink, Completion<std::shared_ptr<IWatch>>)",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": [
+            "std::string",
+            "::std::function<void (::EntropyEngine::Core::FileSystem::WatchEvent)>",
+            "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+          ]
+        },
+        {
+          "signature_key": "~LocalBackend()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackendHandler",
+      "declaration": "record:EntropyEngine::Core::FileSystem::LocalBackendHandler",
+      "id": "b6cdda49e0e9825f",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "className() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "resolve(std::string_view)",
+          "return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+          "canonical_return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+          "canonical_parameters": [
+            "std::string_view"
+          ]
+        },
+        {
+          "signature_key": "~LocalBackendHandler()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService",
+      "declaration": "record:EntropyEngine::Core::FileSystem::FileSystemService",
+      "id": "751d867b834c8f8a",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "id() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "name() const",
+          "return": "const char*",
+          "canonical_return": "const char*",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "typeId() const",
+          "return": "::EntropyEngine::Core::TypeSystem::TypeID",
+          "canonical_return": "::EntropyEngine::Core::TypeSystem::TypeID",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "dependsOnTypes() const",
+          "return": "::std::vector< ::EntropyEngine::Core::TypeSystem::TypeID>",
+          "canonical_return": "::std::vector< ::EntropyEngine::Core::TypeSystem::TypeID>",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "dependsOn() const",
+          "return": "::std::vector<std::string>",
+          "canonical_return": "::std::vector<std::string>",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "load()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "start()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "stop()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "unload()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~FileSystemService()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::ReadStream",
+      "declaration": "record:EntropyEngine::Core::FileSystem::ReadStream",
+      "id": "f24a4be76784c2fc",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::WriteStream",
+      "declaration": "record:EntropyEngine::Core::FileSystem::WriteStream",
+      "id": "4ae92312d543ea9f",
+      "fields": [],
+      "virtuals": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::Watch",
+      "declaration": "record:EntropyEngine::Core::FileSystem::Watch",
+      "id": "1318a2d3cbe2679b",
+      "fields": [],
+      "virtuals": []
+    }
+  ],
+  "functions": [
+    {
+      "qualified": "EntropyEngine::Core::EntropyObject::retain",
+      "declaration": "method:EntropyEngine::Core::EntropyObject::retain",
+      "signature_key": "retain() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyObject::release",
+      "declaration": "method:EntropyEngine::Core::EntropyObject::release",
+      "signature_key": "release() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyObject::handleOwner",
+      "declaration": "method:EntropyEngine::Core::EntropyObject::handleOwner",
+      "signature_key": "handleOwner() const",
+      "return": "const void*",
+      "canonical_return": "const void*",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyObject::handleIndex",
+      "declaration": "method:EntropyEngine::Core::EntropyObject::handleIndex",
+      "signature_key": "handleIndex() const",
+      "return": "uint32_t",
+      "canonical_return": "uint32_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyObject::handleGeneration",
+      "declaration": "method:EntropyEngine::Core::EntropyObject::handleGeneration",
+      "signature_key": "handleGeneration() const",
+      "return": "uint32_t",
+      "canonical_return": "uint32_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::EntropyServiceRegistry",
+      "declaration": "constructor:EntropyEngine::Core::EntropyServiceRegistry::EntropyServiceRegistry",
+      "signature_key": "EntropyServiceRegistry()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::registerService",
+      "declaration": "method:EntropyEngine::Core::EntropyServiceRegistry::registerService",
+      "signature_key": "registerService(RefObject<EntropyService>)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::RefObject< ::EntropyEngine::Core::EntropyService>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::serviceCount",
+      "declaration": "method:EntropyEngine::Core::EntropyServiceRegistry::serviceCount",
+      "signature_key": "serviceCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::loadAll",
+      "declaration": "method:EntropyEngine::Core::EntropyServiceRegistry::loadAll",
+      "signature_key": "loadAll()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::startAll",
+      "declaration": "method:EntropyEngine::Core::EntropyServiceRegistry::startAll",
+      "signature_key": "startAll()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::stopAll",
+      "declaration": "method:EntropyEngine::Core::EntropyServiceRegistry::stopAll",
+      "signature_key": "stopAll()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry::unloadAll",
+      "declaration": "method:EntropyEngine::Core::EntropyServiceRegistry::unloadAll",
+      "signature_key": "unloadAll()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::schedule",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::schedule",
+      "signature_key": "schedule()",
+      "return": "::EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::scheduleAfter",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::scheduleAfter",
+      "signature_key": "scheduleAfter(std::chrono::steady_clock::duration)",
+      "return": "::EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_parameters": [
+        "std::chrono::steady_clock::duration"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::unschedule",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::unschedule",
+      "signature_key": "unschedule()",
+      "return": "::EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::valid",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::valid",
+      "signature_key": "valid() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::release",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::release",
+      "signature_key": "release()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::isScheduled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::isScheduled",
+      "signature_key": "isScheduled() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle::isExecuting",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractHandle::isExecuting",
+      "signature_key": "isExecuting() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::WorkContractGroup",
+      "declaration": "constructor:EntropyEngine::Core::Concurrency::WorkContractGroup::WorkContractGroup",
+      "signature_key": "WorkContractGroup(size_t, std::string, size_t)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "size_t",
+        "std::string",
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::createContract",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::createContract",
+      "signature_key": "createContract(std::function<void ()>, ExecutionType, uint32_t)",
+      "return": "::EntropyEngine::Core::Concurrency::WorkContractHandle",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::WorkContractHandle",
+      "canonical_parameters": [
+        "::std::function<void ()>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::maxPinnedLanes",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::maxPinnedLanes",
+      "signature_key": "maxPinnedLanes() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::executePinnedWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::executePinnedWork",
+      "signature_key": "executePinnedWork(size_t, size_t)",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": [
+        "size_t",
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::hasPinnedWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::hasPinnedWork",
+      "signature_key": "hasPinnedWork(size_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::wait",
+      "signature_key": "wait()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::stop",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::stop",
+      "signature_key": "stop()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::resume",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::resume",
+      "signature_key": "resume()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::isStopping",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::isStopping",
+      "signature_key": "isStopping() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::executeAllBackgroundWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::executeAllBackgroundWork",
+      "signature_key": "executeAllBackgroundWork()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::capacity",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::capacity",
+      "signature_key": "capacity() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::activeCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::activeCount",
+      "signature_key": "activeCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::scheduledCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::scheduledCount",
+      "signature_key": "scheduledCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::mainThreadScheduledCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::mainThreadScheduledCount",
+      "signature_key": "mainThreadScheduledCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::hasMainThreadWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::hasMainThreadWork",
+      "signature_key": "hasMainThreadWork() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::timedCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::timedCount",
+      "signature_key": "timedCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::executeAllMainThreadWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::executeAllMainThreadWork",
+      "signature_key": "executeAllMainThreadWork()",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::executeMainThreadWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::executeMainThreadWork",
+      "signature_key": "executeMainThreadWork(size_t)",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": [
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::executingCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::executingCount",
+      "signature_key": "executingCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::WorkGraph",
+      "declaration": "constructor:EntropyEngine::Core::Concurrency::WorkGraph::WorkGraph",
+      "signature_key": "WorkGraph(WorkContractGroup *)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::Concurrency::WorkContractGroup*"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::addNode",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::addNode",
+      "signature_key": "addNode(std::function<void ()>, const std::string &, void *, ExecutionType, uint32_t)",
+      "return": "EntropyEngine::Core::Concurrency::WorkGraph::NodeHandle",
+      "canonical_return": "::EntropyEngine::Core::Graph::AcyclicNodeHandle< ::EntropyEngine::Core::Concurrency::WorkGraphNode>",
+      "canonical_parameters": [
+        "::std::function<void ()>",
+        "const std::string&",
+        "void*",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::addDependency",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::addDependency",
+      "signature_key": "addDependency(NodeHandle, const NodeHandle &)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::Graph::AcyclicNodeHandle< ::EntropyEngine::Core::Concurrency::WorkGraphNode>",
+        "const ::EntropyEngine::Core::Graph::AcyclicNodeHandle< ::EntropyEngine::Core::Concurrency::WorkGraphNode>&"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::reset",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::reset",
+      "signature_key": "reset()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::clear",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::clear",
+      "signature_key": "clear()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::execute",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::execute",
+      "signature_key": "execute()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::suspend",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::suspend",
+      "signature_key": "suspend()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::resume",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::resume",
+      "signature_key": "resume()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::isSuspended",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::isSuspended",
+      "signature_key": "isSuspended() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::wait",
+      "signature_key": "wait()",
+      "return": "::EntropyEngine::Core::Concurrency::WorkGraph::WaitResult",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::WorkGraph::WaitResult",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::isComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::isComplete",
+      "signature_key": "isComplete() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::processDeferredNodes",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::processDeferredNodes",
+      "signature_key": "processDeferredNodes()",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::checkTimedDeferrals",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::checkTimedDeferrals",
+      "signature_key": "checkTimedDeferrals()",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::getNodeCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::getNodeCount",
+      "signature_key": "getNodeCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::isHandleValid",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkGraph::isHandleValid",
+      "signature_key": "isHandleValid(const NodeHandle &) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "const ::EntropyEngine::Core::Graph::AcyclicNodeHandle< ::EntropyEngine::Core::Concurrency::WorkGraphNode>&"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::WorkService",
+      "declaration": "constructor:EntropyEngine::Core::Concurrency::WorkService::WorkService",
+      "signature_key": "WorkService(Config, std::unique_ptr<IWorkScheduler>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::Concurrency::WorkService::Config",
+        "::std::unique_ptr< ::EntropyEngine::Core::Concurrency::IWorkScheduler>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::start",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::start",
+      "signature_key": "start()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::requestStop",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::requestStop",
+      "signature_key": "requestStop()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::waitForStop",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::waitForStop",
+      "signature_key": "waitForStop()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::stop",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::stop",
+      "signature_key": "stop()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::clear",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::clear",
+      "signature_key": "clear()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::addWorkContractGroup",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::addWorkContractGroup",
+      "signature_key": "addWorkContractGroup(WorkContractGroup *)",
+      "return": "::EntropyEngine::Core::Concurrency::WorkService::GroupOperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::WorkService::GroupOperationStatus",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::Concurrency::WorkContractGroup*"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::removeWorkContractGroup",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::removeWorkContractGroup",
+      "signature_key": "removeWorkContractGroup(WorkContractGroup *)",
+      "return": "::EntropyEngine::Core::Concurrency::WorkService::GroupOperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::WorkService::GroupOperationStatus",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::Concurrency::WorkContractGroup*"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::getWorkContractGroupCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::getWorkContractGroupCount",
+      "signature_key": "getWorkContractGroupCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::getThreadCount",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::getThreadCount",
+      "signature_key": "getThreadCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::isRunning",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::isRunning",
+      "signature_key": "isRunning() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::executeMainThreadWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::executeMainThreadWork",
+      "signature_key": "executeMainThreadWork(size_t)",
+      "return": "::EntropyEngine::Core::Concurrency::WorkService::MainThreadWorkResult",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::WorkService::MainThreadWorkResult",
+      "canonical_parameters": [
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::executeMainThreadWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::executeMainThreadWork",
+      "signature_key": "executeMainThreadWork(WorkContractGroup *, size_t)",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::Concurrency::WorkContractGroup*",
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::hasMainThreadWork",
+      "declaration": "method:EntropyEngine::Core::Concurrency::WorkService::hasMainThreadWork",
+      "signature_key": "hasMainThreadWork() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::OperationStateBase<EntropyEngine::Core::FileSystem::FileErrorInfo>::cancelRequested",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationStateBase::cancelRequested",
+      "signature_key": "cancelRequested() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateChangeStamp::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::ChangeStamp"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateChangeStamp::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateChangeStamp::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateChangeStamp::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDone::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::Done"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDone::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDone::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDone::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateMetadata::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::Metadata"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateMetadata::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateMetadata::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateMetadata::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIReadStream::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIReadStream::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIReadStream::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIReadStream::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWatch::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWatch::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWatch::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWatch::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWriteStream::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWriteStream::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWriteStream::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateIWriteStream::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDirectoryEntries::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDirectoryEntries::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDirectoryEntries::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateDirectoryEntries::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateBytes::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::vector<uint8_t>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateBytes::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateBytes::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateBytes::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateCount::complete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::complete",
+      "signature_key": "complete(T)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "uint64_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateCount::fail",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::fail",
+      "signature_key": "fail(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateCount::finishCancelled",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::finishCancelled",
+      "signature_key": "finishCancelled(Error)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::FileErrorInfo"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationStateCount::addCallback",
+      "declaration": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "signature_key": "addCallback(Callback, ExecutionType, uint32_t)",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::BatchResult, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::BatchResult&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::BatchResult&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBatchResult::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::ChangeStamp&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::ChangeStamp&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationChangeStamp::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::Done&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::Done&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDone::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ListPage, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::ListPage&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::ListPage&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationListPage::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::Metadata&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::Metadata&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationMetadata::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ReadStream, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::ReadStream&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::ReadStream&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationReadStream::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Watch, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::Watch&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::Watch&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWatch::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::WriteStream, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::WriteStream&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::WriteStream&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationWriteStream::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>&",
+      "canonical_return": "const ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIReadStream::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>&",
+      "canonical_return": "const ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWatch::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>&",
+      "canonical_return": "const ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationIWriteStream::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>&",
+      "canonical_return": "const ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationDirectoryEntries::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const ::std::vector<uint8_t>&",
+      "canonical_return": "const ::std::vector<uint8_t>&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationBytes::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount::status",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::status",
+      "signature_key": "status() const",
+      "return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount::wait",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::wait",
+      "signature_key": "wait(std::chrono::milliseconds) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "std::chrono::milliseconds"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount::cancel",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::cancel",
+      "signature_key": "cancel() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount::onComplete",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "signature_key": "onComplete(Callback, ExecutionType, uint32_t) const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": [
+        "::std::function<void (const ::EntropyEngine::Core::Concurrency::Operation<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount::value",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::value",
+      "signature_key": "value() const &",
+      "return": "const uint64_t&",
+      "canonical_return": "const uint64_t&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileOperationCount::error",
+      "declaration": "method:EntropyEngine::Core::Concurrency::Operation::error",
+      "signature_key": "error() const &",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::PageToken::valid",
+      "declaration": "method:EntropyEngine::Core::FileSystem::PageToken::valid",
+      "signature_key": "valid() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::PageToken::page",
+      "declaration": "method:EntropyEngine::Core::FileSystem::PageToken::page",
+      "signature_key": "page() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::PageToken::pageCount",
+      "declaration": "method:EntropyEngine::Core::FileSystem::PageToken::pageCount",
+      "signature_key": "pageCount() const",
+      "return": "size_t",
+      "canonical_return": "size_t",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::PageToken::atPage",
+      "declaration": "method:EntropyEngine::Core::FileSystem::PageToken::atPage",
+      "signature_key": "atPage(size_t) const",
+      "return": "::EntropyEngine::Core::FileSystem::PageToken",
+      "canonical_return": "::EntropyEngine::Core::FileSystem::PageToken",
+      "canonical_parameters": [
+        "size_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IReadStream::IReadStream",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::IReadStream::IReadStream",
+      "signature_key": "IReadStream()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IReadStream::read",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IReadStream::read",
+      "signature_key": "read(std::span<uint8_t>, Completion<uint64_t>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::std::span<uint8_t>",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::IWriteStream",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::IWriteStream::IWriteStream",
+      "signature_key": "IWriteStream()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::write",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IWriteStream::write",
+      "signature_key": "write(std::vector<uint8_t>, Completion<uint64_t>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::std::vector<uint8_t>",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::finish",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IWriteStream::finish",
+      "signature_key": "finish(Completion<ChangeStamp>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::abort",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IWriteStream::abort",
+      "signature_key": "abort(Completion<Done>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWatch::IWatch",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::IWatch::IWatch",
+      "signature_key": "IWatch()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IWatch::stop",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IWatch::stop",
+      "signature_key": "stop()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::IBackend",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::IBackend::IBackend",
+      "signature_key": "IBackend()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::type",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::type",
+      "signature_key": "type() const",
+      "return": "std::string_view",
+      "canonical_return": "std::string_view",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::capabilities",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::capabilities",
+      "signature_key": "capabilities() const",
+      "return": "::EntropyEngine::Core::FileSystem::Capabilities",
+      "canonical_return": "::EntropyEngine::Core::FileSystem::Capabilities",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::normalizeKey",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::normalizeKey",
+      "signature_key": "normalizeKey(std::string_view) const",
+      "return": "std::string",
+      "canonical_return": "std::string",
+      "canonical_parameters": [
+        "std::string_view"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::readFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::readFile",
+      "signature_key": "readFile(std::string, ReadOptions, Completion<std::vector<uint8_t>>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::ReadOptions",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::writeFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::writeFile",
+      "signature_key": "writeFile(std::string, std::vector<uint8_t>, WriteOptions, Completion<uint64_t>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::vector<uint8_t>",
+        "::EntropyEngine::Core::FileSystem::WriteOptions",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::replaceFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::replaceFile",
+      "signature_key": "replaceFile(std::string, std::vector<uint8_t>, WriteOptions, std::optional<ChangeStamp>, Completion<ChangeStamp>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::vector<uint8_t>",
+        "::EntropyEngine::Core::FileSystem::WriteOptions",
+        "::std::optional< ::EntropyEngine::Core::FileSystem::ChangeStamp>",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::openRead",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::openRead",
+      "signature_key": "openRead(std::string, Completion<std::shared_ptr<IReadStream>>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IReadStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::openWrite",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::openWrite",
+      "signature_key": "openWrite(std::string, WriteOptions, Completion<std::shared_ptr<IWriteStream>>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::WriteOptions",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWriteStream>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::getMetadata",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::getMetadata",
+      "signature_key": "getMetadata(std::string, Completion<Metadata>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::setMetadata",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::setMetadata",
+      "signature_key": "setMetadata(std::string, MetadataUpdate, Completion<Done>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::MetadataUpdate",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::enumerate",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::enumerate",
+      "signature_key": "enumerate(std::string, bool, Completion<std::vector<DirectoryEntry>>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "bool",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::vector< ::EntropyEngine::Core::FileSystem::DirectoryEntry>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::remove",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::remove",
+      "signature_key": "remove(std::string, Completion<Done>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::rename",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::rename",
+      "signature_key": "rename(std::string, std::string, Completion<Done>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "std::string",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::createFolder",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::createFolder",
+      "signature_key": "createFolder(std::string, Completion<Done>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::copy",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::copy",
+      "signature_key": "copy(std::string, std::string, Completion<Done>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "std::string",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::watch",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackend::watch",
+      "signature_key": "watch(std::string, WatchSink, Completion<std::shared_ptr<IWatch>>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "std::string",
+        "::std::function<void (::EntropyEngine::Core::FileSystem::WatchEvent)>",
+        "::std::shared_ptr< ::EntropyEngine::Core::Concurrency::OperationState< ::std::shared_ptr< ::EntropyEngine::Core::FileSystem::IWatch>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackendHandler::IBackendHandler",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::IBackendHandler::IBackendHandler",
+      "signature_key": "IBackendHandler()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::IBackendHandler::resolve",
+      "declaration": "method:EntropyEngine::Core::FileSystem::IBackendHandler::resolve",
+      "signature_key": "resolve(std::string_view)",
+      "return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+      "canonical_return": "::EntropyEngine::Core::FileSystem::BackendResolution",
+      "canonical_parameters": [
+        "std::string_view"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::MemoryBackend::MemoryBackend",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::MemoryBackend::MemoryBackend",
+      "signature_key": "MemoryBackend()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::MemoryBackendHandler::MemoryBackendHandler",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::MemoryBackendHandler::MemoryBackendHandler",
+      "signature_key": "MemoryBackendHandler(RefObject<MemoryBackend>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::RefObject< ::EntropyEngine::Core::FileSystem::MemoryBackend>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackend::LocalBackend",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::LocalBackend::LocalBackend",
+      "signature_key": "LocalBackend(const Config &)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "const ::EntropyEngine::Core::FileSystem::LocalBackend::Config&"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackend::rooted",
+      "declaration": "method:EntropyEngine::Core::FileSystem::LocalBackend::rooted",
+      "signature_key": "rooted() const",
+      "return": "bool",
+      "canonical_return": "bool",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackend::creationError",
+      "declaration": "method:EntropyEngine::Core::FileSystem::LocalBackend::creationError",
+      "signature_key": "creationError() const",
+      "return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_return": "const ::EntropyEngine::Core::FileSystem::FileErrorInfo&",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackendHandler::LocalBackendHandler",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::LocalBackendHandler::LocalBackendHandler",
+      "signature_key": "LocalBackendHandler(RefObject<LocalBackend>)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::RefObject< ::EntropyEngine::Core::FileSystem::LocalBackend>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::FileSystemService",
+      "declaration": "constructor:EntropyEngine::Core::FileSystem::FileSystemService::FileSystemService",
+      "signature_key": "FileSystemService(const Config &)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "const ::EntropyEngine::Core::FileSystem::FileSystemService::Config&"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::load",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::load",
+      "signature_key": "load()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::start",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::start",
+      "signature_key": "start()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::stop",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::stop",
+      "signature_key": "stop()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::unload",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::unload",
+      "signature_key": "unload()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::readFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::readFile",
+      "signature_key": "readFile(std::string, ReadOptions)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::std::vector<uint8_t>>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::std::vector<uint8_t>, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::ReadOptions"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::writeFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::writeFile",
+      "signature_key": "writeFile(std::string, std::vector<uint8_t>, WriteOptions)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation<uint64_t>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::std::vector<uint8_t>",
+        "::EntropyEngine::Core::FileSystem::WriteOptions"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::writeBatch",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::writeBatch",
+      "signature_key": "writeBatch(std::vector<BatchItem>, WriteOptions)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::BatchResult>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::BatchResult, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "::std::vector< ::EntropyEngine::Core::FileSystem::BatchItem>",
+        "::EntropyEngine::Core::FileSystem::WriteOptions"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::editFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::editFile",
+      "signature_key": "editFile(std::string, EditFunction)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::ChangeStamp>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::std::function<bool (::std::vector<uint8_t>&)>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::openRead",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::openRead",
+      "signature_key": "openRead(std::string)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::ReadStream>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ReadStream, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::openWrite",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::openWrite",
+      "signature_key": "openWrite(std::string, WriteOptions)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::WriteStream>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::WriteStream, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::WriteOptions"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::list",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::list",
+      "signature_key": "list(std::string, ListOptions)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::ListPage>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ListPage, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::ListOptions"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::listPage",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::listPage",
+      "signature_key": "listPage(PageToken)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::ListPage>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ListPage, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "::EntropyEngine::Core::FileSystem::PageToken"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::getMetadata",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::getMetadata",
+      "signature_key": "getMetadata(std::string)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Metadata>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Metadata, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::setMetadata",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::setMetadata",
+      "signature_key": "setMetadata(std::string, MetadataUpdate)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Done>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::FileSystem::MetadataUpdate"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::removeFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::removeFile",
+      "signature_key": "removeFile(std::string)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Done>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::rename",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::rename",
+      "signature_key": "rename(std::string, std::string)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Done>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::createFolder",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::createFolder",
+      "signature_key": "createFolder(std::string)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Done>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::copyFile",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::copyFile",
+      "signature_key": "copyFile(std::string, std::string)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Done>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::watchDirectory",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::watchDirectory",
+      "signature_key": "watchDirectory(std::string, WatchCallback, Concurrency::ExecutionType, uint32_t)",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Watch>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Watch, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "std::string",
+        "::std::function<void (const ::EntropyEngine::Core::FileSystem::WatchEvent&)>",
+        "::EntropyEngine::Core::Concurrency::ExecutionType",
+        "uint32_t"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::registerHandler",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::registerHandler",
+      "signature_key": "registerHandler(std::string, RefObject<IBackendHandler>)",
+      "return": "::EntropyEngine::Core::FileSystem::BackendRequest",
+      "canonical_return": "::EntropyEngine::Core::FileSystem::BackendRequest",
+      "canonical_parameters": [
+        "std::string",
+        "::EntropyEngine::Core::RefObject< ::EntropyEngine::Core::FileSystem::IBackendHandler>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::requestBackend",
+      "declaration": "method:EntropyEngine::Core::FileSystem::FileSystemService::requestBackend",
+      "signature_key": "requestBackend(std::string)",
+      "return": "::EntropyEngine::Core::FileSystem::BackendRequest",
+      "canonical_return": "::EntropyEngine::Core::FileSystem::BackendRequest",
+      "canonical_parameters": [
+        "std::string"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::ReadStream::read",
+      "declaration": "method:EntropyEngine::Core::FileSystem::ReadStream::read",
+      "signature_key": "read(std::span<uint8_t>) const",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation<uint64_t>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "::std::span<uint8_t>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::WriteStream::write",
+      "declaration": "method:EntropyEngine::Core::FileSystem::WriteStream::write",
+      "signature_key": "write(std::vector<uint8_t>) const",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation<uint64_t>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation<uint64_t, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": [
+        "::std::vector<uint8_t>"
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::WriteStream::finish",
+      "declaration": "method:EntropyEngine::Core::FileSystem::WriteStream::finish",
+      "signature_key": "finish() const",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::ChangeStamp>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::ChangeStamp, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::WriteStream::abort",
+      "declaration": "method:EntropyEngine::Core::FileSystem::WriteStream::abort",
+      "signature_key": "abort() const",
+      "return": "EntropyEngine::Core::FileSystem::FileOperation< ::EntropyEngine::Core::FileSystem::Done>",
+      "canonical_return": "::EntropyEngine::Core::Concurrency::Operation< ::EntropyEngine::Core::FileSystem::Done, ::EntropyEngine::Core::FileSystem::FileErrorInfo>",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::Watch::stop",
+      "declaration": "method:EntropyEngine::Core::FileSystem::Watch::stop",
+      "signature_key": "stop() const",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "EntropyEngine::Core::FileSystem::makeLineEdit",
+      "declaration": "function:EntropyEngine::Core::FileSystem::makeLineEdit",
+      "signature_key": "makeLineEdit(std::vector<LineChange>)",
+      "return": "EntropyEngine::Core::FileSystem::EditFunction",
+      "canonical_return": "::std::function<bool (::std::vector<uint8_t>&)>",
+      "canonical_parameters": [
+        "::std::vector< ::EntropyEngine::Core::FileSystem::LineChange>"
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::ScheduleResult",
+      "declaration": "enum:EntropyEngine::Core::Concurrency::ScheduleResult",
+      "canonical_underlying": "int",
+      "enumerators": [
+        {
+          "name": "Scheduled",
+          "value": "0"
+        },
+        {
+          "name": "AlreadyScheduled",
+          "value": "1"
+        },
+        {
+          "name": "NotScheduled",
+          "value": "2"
+        },
+        {
+          "name": "Executing",
+          "value": "3"
+        },
+        {
+          "name": "Invalid",
+          "value": "4"
+        },
+        {
+          "name": "TryAgainLater",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::ExecutionType",
+      "declaration": "enum:EntropyEngine::Core::Concurrency::ExecutionType",
+      "canonical_underlying": "uint8_t",
+      "enumerators": [
+        {
+          "name": "AnyThread",
+          "value": "0"
+        },
+        {
+          "name": "MainThread",
+          "value": "1"
+        },
+        {
+          "name": "PinnedThread",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::GroupOperationStatus",
+      "declaration": "enum:EntropyEngine::Core::Concurrency::WorkService::GroupOperationStatus",
+      "canonical_underlying": "int",
+      "enumerators": [
+        {
+          "name": "Added",
+          "value": "0"
+        },
+        {
+          "name": "Removed",
+          "value": "1"
+        },
+        {
+          "name": "OutOfSpace",
+          "value": "2"
+        },
+        {
+          "name": "Exists",
+          "value": "3"
+        },
+        {
+          "name": "NotFound",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "qualified": "EntropyEngine::Core::Concurrency::OperationStatus",
+      "declaration": "enum:EntropyEngine::Core::Concurrency::OperationStatus",
+      "canonical_underlying": "int",
+      "enumerators": [
+        {
+          "name": "Pending",
+          "value": "0"
+        },
+        {
+          "name": "Running",
+          "value": "1"
+        },
+        {
+          "name": "Complete",
+          "value": "2"
+        },
+        {
+          "name": "Failed",
+          "value": "3"
+        },
+        {
+          "name": "Cancelled",
+          "value": "4"
+        }
+      ]
+    }
+  ],
+  "omissions": [
+    {
+      "id": "class_template:EntropyEngine::Core::Concurrency::OperationState",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState",
+      "reason": "base 'EntropyEngine::Core::Concurrency::OperationStateBase<type-parameter-0-1>' has no host proxy; the base is dropped",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "class_template:EntropyEngine::Core::Concurrency::OperationState",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState",
+      "reason": "base 'std::enable_shared_from_this<EntropyEngine::Core::Concurrency::OperationState<T, Error>>' has no host proxy; the base is dropped",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "constructor:EntropyEngine::Core::Concurrency::WorkService::WorkService(record(EntropyEngine::Core::Concurrency::WorkService::Config), record(std::unique_ptr<record(EntropyEngine::Core::Concurrency::IWorkScheduler), record(std::default_delete<record(EntropyEngine::Core::Concurrency::IWorkScheduler)>)>))",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::WorkService",
+      "reason": "parameter 'scheduler' has no host representation and is bound only through its default",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "constructor:EntropyEngine::Core::FileSystem::IBackend::IBackend()",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::IBackend",
+      "reason": "construction requires a concrete type and a resolved public nonthrowing destructor",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "constructor:EntropyEngine::Core::FileSystem::IBackendHandler::IBackendHandler()",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackendHandler::IBackendHandler",
+      "reason": "a director constructor exists only on hosts that bind directors",
+      "targets": [
+        "c"
+      ]
+    },
+    {
+      "id": "constructor:EntropyEngine::Core::FileSystem::IReadStream::IReadStream()",
+      "qualified": "EntropyEngine::Core::FileSystem::IReadStream::IReadStream",
+      "reason": "construction requires a concrete type and a resolved public nonthrowing destructor",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "constructor:EntropyEngine::Core::FileSystem::IWatch::IWatch()",
+      "qualified": "EntropyEngine::Core::FileSystem::IWatch::IWatch",
+      "reason": "a director constructor exists only on hosts that bind directors",
+      "targets": [
+        "c"
+      ]
+    },
+    {
+      "id": "constructor:EntropyEngine::Core::FileSystem::IWriteStream::IWriteStream()",
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::IWriteStream",
+      "reason": "construction requires a concrete type and a resolved public nonthrowing destructor",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "function:EntropyEngine::Core::FileSystem::makeLineEdit(record(std::vector<record(EntropyEngine::Core::FileSystem::LineChange), record(std::allocator<record(EntropyEngine::Core::FileSystem::LineChange)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::makeLineEdit",
+      "reason": "the result has no host representation: callback outside a parameter",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "function:EntropyEngine::Core::makeRef<type, type...>(pack_expansion(rvalue_reference(parameter(type,0,1)))) -> class_template:EntropyEngine::Core::RefObject<parameter(type,0,0)>",
+      "qualified": "EntropyEngine::Core::makeRef",
+      "reason": "unsupported callable declaration",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::Concurrency::Operation::onComplete(dependent_name(class_template:EntropyEngine::Core::Concurrency::OperationState<parameter(type,0,0), parameter(type,0,1)>,Callback), enum(EntropyEngine::Core::Concurrency::ExecutionType), unsigned int) const",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation::onComplete",
+      "reason": "parameter 'callback' has no host representation: type kind 'dependent_name'",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::Concurrency::OperationState::addCallback(class_template:std::function<function(void,lvalue_reference(qualified(const,class_template:EntropyEngine::Core::Concurrency::Operation<parameter(type,0,0), parameter(type,0,1)>));cc=0;variadic=false;qualifiers=;ref=0;exception=0)>, enum(EntropyEngine::Core::Concurrency::ExecutionType), unsigned int)",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState::addCallback",
+      "reason": "parameter 'callback' has no host representation: type kind 'dependent_specialization'",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::Concurrency::WorkContractGroup::createContract(record(std::function<function(void;cc=0;variadic=false;qualifiers=;ref=0;exception=0)>), enum(EntropyEngine::Core::Concurrency::ExecutionType), unsigned int)",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup::createContract",
+      "reason": "callback type has no Python representation",
+      "targets": [
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::Concurrency::WorkGraph::addNode(record(std::function<function(void;cc=0;variadic=false;qualifiers=;ref=0;exception=0)>), lvalue_reference(qualified(const,record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>))), pointer(void), enum(EntropyEngine::Core::Concurrency::ExecutionType), unsigned int)",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::addNode",
+      "reason": "callback type has no Python representation",
+      "targets": [
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::FileSystemService::editFile(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::function<function(bool,lvalue_reference(record(std::vector<unsigned char, record(std::allocator<unsigned char>)>));cc=0;variadic=false;qualifiers=;ref=0;exception=0)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::editFile",
+      "reason": "callback type has no C# or Python representation",
+      "targets": [
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::FileSystemService::watchDirectory(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::function<function(void,lvalue_reference(qualified(const,record(EntropyEngine::Core::FileSystem::WatchEvent)));cc=0;variadic=false;qualifiers=;ref=0;exception=0)>), enum(EntropyEngine::Core::Concurrency::ExecutionType), unsigned int)",
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::watchDirectory",
+      "reason": "parameter 'callback' has no host representation: template specialization '::std::function<void (const ::EntropyEngine::Core::FileSystem::WatchEvent&)>' has no host proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::copy(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::copy",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::createFolder(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::createFolder",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::enumerate(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), bool, record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(std::vector<record(EntropyEngine::Core::FileSystem::DirectoryEntry), record(std::allocator<record(EntropyEngine::Core::FileSystem::DirectoryEntry)>)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::enumerate",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::getMetadata(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Metadata), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::getMetadata",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::openRead(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IReadStream)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::openRead",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::openWrite(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(EntropyEngine::Core::FileSystem::WriteOptions), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IWriteStream)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::openWrite",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::readFile(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(EntropyEngine::Core::FileSystem::ReadOptions), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(std::vector<unsigned char, record(std::allocator<unsigned char>)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::readFile",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::remove(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::remove",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::rename(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::rename",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::replaceFile(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::vector<unsigned char, record(std::allocator<unsigned char>)>), record(EntropyEngine::Core::FileSystem::WriteOptions), record(std::optional<record(EntropyEngine::Core::FileSystem::ChangeStamp)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::ChangeStamp), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::replaceFile",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::setMetadata(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(EntropyEngine::Core::FileSystem::MetadataUpdate), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::setMetadata",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::watch(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::function<function(void,record(EntropyEngine::Core::FileSystem::WatchEvent);cc=0;variadic=false;qualifiers=;ref=0;exception=0)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IWatch)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::watch",
+      "reason": "parameter 'sink' has no host representation: template specialization '::std::function<void (::EntropyEngine::Core::FileSystem::WatchEvent)>' has no host proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IBackend::writeFile(record(std::basic_string<char, record(std::char_traits<char>), record(std::allocator<char>)>), record(std::vector<unsigned char, record(std::allocator<unsigned char>)>), record(EntropyEngine::Core::FileSystem::WriteOptions), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<unsigned long long, record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend::writeFile",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IReadStream::read(record(std::span<unsigned char, value(unsigned long long,18446744073709551615)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<unsigned long long, record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IReadStream::read",
+      "reason": "native lifetime from 'done' to 'buffer' needs a SWIG lifetime policy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IWriteStream::abort(record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::abort",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IWriteStream::finish(record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::ChangeStamp), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::finish",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::IWriteStream::write(record(std::vector<unsigned char, record(std::allocator<unsigned char>)>), record(std::shared_ptr<record(EntropyEngine::Core::Concurrency::OperationState<unsigned long long, record(EntropyEngine::Core::FileSystem::FileErrorInfo)>)>))",
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream::write",
+      "reason": "parameter 'done' has no host representation: shared pointer to 'EntropyEngine::Core::Concurrency::OperationState' has no shared proxy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::FileSystem::ReadStream::read(record(std::span<unsigned char, value(unsigned long long,18446744073709551615)>)) const",
+      "qualified": "EntropyEngine::Core::FileSystem::ReadStream::read",
+      "reason": "native lifetime from 'return' to 'buffer' needs a SWIG lifetime policy",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    },
+    {
+      "id": "method:EntropyEngine::Core::WeakRef::lock() const",
+      "qualified": "EntropyEngine::Core::WeakRef::lock",
+      "reason": "the result has no host representation: type kind 'dependent_specialization'",
+      "targets": [
+        "c",
+        "csharp",
+        "python"
+      ]
+    }
+  ]
+}

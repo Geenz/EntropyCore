@@ -31,9 +31,11 @@
 #include <vector>
 
 #include "../Core/EventBus.h"
+#include "../Core/RefObject.h"
 #include "../Debug/Debug.h"
 #include "../Graph/AcyclicNodeHandle.h"
 #include "../Graph/DirectedAcyclicGraph.h"
+#include "../TypeSystem/Annotations.h"
 #include "WorkContractGroup.h"
 #include "WorkContractHandle.h"
 #include "WorkGraphTypes.h"
@@ -259,7 +261,7 @@ struct WorkGraphNode
  * }
  * @endcode
  */
-class WorkGraph : public Debug::Named
+class ENTROPY_CLASS() WorkGraph : public Debug::Named
 {
 private:
     /// RAII guard for tracking active callbacks
@@ -279,7 +281,7 @@ private:
 
     Graph::DirectedAcyclicGraph<WorkGraphNode> _graph;  ///< Internal DAG implementation
 
-    WorkContractGroup* _workContractGroup;  ///< External work executor
+    WeakRef<WorkContractGroup> _workContractGroup;  ///< External work executor (not owned)
 
     WorkContractGroup::CapacityCallback _capacityCallbackIt;             ///< Capacity callback handle
     WorkContractGroup::TimedDeferralCallback _timedDeferralCallbackIt;   ///< Timed deferral callback handle
@@ -368,6 +370,7 @@ public:
      * // Both pipelines share the same threads!
      * @endcode
      */
+    ENTROPY_FUNCTION(lifetime, "this", "workContractGroup")
     explicit WorkGraph(WorkContractGroup* workContractGroup);
 
     /**
@@ -485,6 +488,7 @@ public:
      * );
      * @endcode
      */
+    ENTROPY_FUNCTION(lifetime, "return", "this")
     NodeHandle addNode(std::function<void()> work, const std::string& name = "", void* userData = nullptr,
                        ExecutionType executionType = ExecutionType::AnyThread, uint32_t pinnedLane = 0);
 
@@ -523,6 +527,7 @@ public:
      * graph.addDependency(C, D);  // to complete
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void addDependency(NodeHandle from, const NodeHandle& to);
 
     /**
@@ -553,6 +558,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void reset();
 
     /**
@@ -578,6 +584,7 @@ public:
      * graph.execute();
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void clear();
 
     /**
@@ -616,6 +623,7 @@ public:
      * // newNode will execute when existingNode completes
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void execute();
 
     /**
@@ -635,6 +643,7 @@ public:
      * graph.resume();   // Continue where we left off
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void suspend();
 
     /**
@@ -654,6 +663,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void resume();
 
     /**
@@ -661,6 +671,7 @@ public:
      *
      * @return true if suspend() was called and resume() hasn't been called yet
      */
+    ENTROPY_FUNCTION()
     bool isSuspended() const noexcept {
         return _suspended.load(std::memory_order_acquire);
     }
@@ -689,6 +700,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     WaitResult wait();
 
     /**
@@ -713,6 +725,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     bool isComplete() const;
 
     /**
@@ -730,6 +743,7 @@ public:
      * LOG_INFO("Scheduled {} previously deferred nodes", scheduled);
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t processDeferredNodes();
 
     /**
@@ -748,6 +762,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t checkTimedDeferrals();
 
     /**
@@ -841,6 +856,7 @@ public:
      * @brief Get the total number of nodes in the graph
      * @return Total node count (useful for checking if graph needs rebuilding)
      */
+    ENTROPY_FUNCTION()
     size_t getNodeCount() const {
         return _nodeHandles.size();
     }
@@ -911,6 +927,7 @@ public:
      * @param handle The handle to validate
      * @return true if the handle points to a valid node
      */
+    ENTROPY_FUNCTION()
     bool isHandleValid(const NodeHandle& handle) const {
         return _graph.isHandleValid(handle);
     }

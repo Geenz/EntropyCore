@@ -1,0 +1,62 @@
+diff --git a/include/inja/environment.hpp b/include/inja/environment.hpp
+--- a/include/inja/environment.hpp
++++ b/include/inja/environment.hpp
+@@ -105,7 +105,7 @@
+   Template parse_template(const std::filesystem::path& filename) {
+     Parser parser(parser_config, lexer_config, template_storage, function_storage);
+     auto result = Template(Parser::load_file(input_path / filename));
+-    parser.parse_into_template(result, (input_path / filename).string());
++    parser.parse_into_template(result, input_path / filename);
+     return result;
+   }
+ 
+@@ -172,7 +172,8 @@
+     std::ifstream file;
+     file.open(input_path / filename);
+     if (file.fail()) {
+-      INJA_THROW(FileError("failed accessing file at '" + (input_path / filename).string() + "'"));
++      const auto path_text = (input_path / filename).u8string();
++      INJA_THROW(FileError("failed accessing file at '" + std::string(path_text.begin(), path_text.end()) + "'"));
+     }
+ 
+     return json::parse(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+diff --git a/include/inja/parser.hpp b/include/inja/parser.hpp
+--- a/include/inja/parser.hpp
++++ b/include/inja/parser.hpp
+@@ -97,7 +97,9 @@
+ 
+     if (config.search_included_templates_in_files) {
+       // Build the relative path
+-      template_name = (path / original_name).string();
++      const std::filesystem::path filename = path / std::filesystem::u8path(original_name);
++      const auto path_text = filename.u8string();
++      template_name.assign(path_text.begin(), path_text.end());
+       if (template_name.compare(0, 2, "./") == 0) {
+         template_name.erase(0, 2);
+       }
+@@ -105,13 +107,13 @@
+       if (template_storage.find(template_name) == template_storage.end()) {
+         // Load file
+         std::ifstream file;
+-        file.open(template_name);
++        file.open(filename);
+         if (!file.fail()) {
+           const std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+ 
+           auto include_template = Template(text);
+           template_storage.emplace(template_name, include_template);
+-          parse_into_template(template_storage[template_name], template_name);
++          parse_into_template(template_storage[template_name], filename);
+           return;
+         } else if (!config.include_callback) {
+           INJA_THROW(FileError("failed accessing file at '" + template_name + "'"));
+@@ -682,7 +684,8 @@
+     std::ifstream file;
+     file.open(filename);
+     if (file.fail()) {
+-      INJA_THROW(FileError("failed accessing file at '" + filename.string() + "'"));
++      const auto path_text = filename.u8string();
++      INJA_THROW(FileError("failed accessing file at '" + std::string(path_text.begin(), path_text.end()) + "'"));
+     }
+     std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+     return text;

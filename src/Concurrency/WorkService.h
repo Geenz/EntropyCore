@@ -32,6 +32,7 @@
 #include "Core/EntropyService.h"
 #include "IConcurrencyProvider.h"
 #include "IWorkScheduler.h"
+#include "TypeSystem/Annotations.h"
 
 namespace EntropyEngine
 {
@@ -88,12 +89,13 @@ class WorkContractGroup;
  * service.stop();
  * @endcode
  */
-class WorkService : public IConcurrencyProvider, public ::EntropyEngine::Core::EntropyService
+class ENTROPY_CLASS() WorkService : public IConcurrencyProvider, public ::EntropyEngine::Core::EntropyService
 {
     // Shared mutex management of work contract groups
     // HOT PATH (executeWork): shared_lock for concurrent reads
     // COLD PATH (add/remove): unique_lock for exclusive writes
     mutable std::shared_mutex _workContractGroupsMutex;
+    /// Owning hold: retained on add, released on remove/clear; notifyGroupDestroyed drops a dying group
     std::vector<WorkContractGroup*> _workContractGroups;
     size_t _workContractGroupCount = 0;          ///< Current count of work contract groups
     std::vector<std::jthread> _threads;          ///< Worker threads that execute contracts
@@ -127,6 +129,12 @@ class WorkService : public IConcurrencyProvider, public ::EntropyEngine::Core::E
 
     std::atomic<int64_t> _parkDeadlineNs{std::numeric_limits<int64_t>::max()};  ///< Earliest shared due time a parked worker waits for (steady_clock ticks)
 
+    /// Raised OS timer resolution, held while timed waits are pending. All four are guarded by _workAvailableMutex.
+    bool _timerResolutionHeld = false;
+    std::chrono::nanoseconds _timerResolutionGranted{0};
+    uint32_t _timedWaiters = 0;
+    std::chrono::steady_clock::time_point _lastTimedWait;
+
 public:
     /**
      * @brief Result structure for main thread work execution
@@ -155,6 +163,7 @@ public:
         size_t maxSoftFailureCount =
             5;  ///< Number of times work selection is allowed to fail before sleeping.  Yields after every failure.
         size_t failureSleepTime = 1;  ///< Sleep duration in nanoseconds when no work found - prevents CPU spinning
+        size_t timerResolution = 1000000;  ///< Requested timed-wait accuracy in nanoseconds, held while a timed wait is pending
 
         // Scheduler-specific configuration
         IWorkScheduler::Config schedulerConfig;  ///< Configuration passed to scheduler
@@ -183,6 +192,7 @@ public:
      * WorkService service(config, std::move(scheduler));
      * @endcode
      */
+    ENTROPY_FUNCTION()
     explicit WorkService(Config config, std::unique_ptr<IWorkScheduler> scheduler = nullptr);
 
     /**
@@ -231,6 +241,7 @@ public:
      * service.start();  // Workers now actively looking for work
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void start() override;
 
     /**
@@ -243,6 +254,7 @@ public:
      * service.requestStop();  // Signal workers to stop (non-blocking)
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void requestStop();
 
     /**
@@ -256,6 +268,7 @@ public:
      * service.waitForStop();  // Wait for all threads to finish
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void waitForStop();
 
     /**
@@ -269,6 +282,7 @@ public:
      * service.stop();  // Stop and wait for all threads (blocking)
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void stop() override;
 
     /**
@@ -277,6 +291,7 @@ public:
      * Nuclear option that unregisters all groups at once. Only works
      * when the service is stopped to prevent race conditions. Mainly useful for
      * testing or complete system resets.
+     * Releases the native reference acquired for each registered group.
      *
      * @code
      * service.stop();
@@ -284,6 +299,7 @@ public:
      * // Re-add groups and restart...
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void clear();
 
     enum class GroupOperationStatus
@@ -301,12 +317,13 @@ public:
      * Think of this as adding a new department to your worker pool. Once registered,
      * the group will be included in the ranking algorithm and its work will be
      * executed by the service's threads.
+     * The service retains the group until removeWorkContractGroup() or clear() releases it.
      *
      * Important: This takes a lock and might block briefly. Best practice is to
      * register all your groups during initialization, not during active execution.
      * The service pre-allocates space for maxWorkGroups to avoid resizing.
      *
-     * @param contractGroup Pointer to the group to add - must remain valid while registered
+     * @param contractGroup Group to add; registration acquires a native reference
      * @return Added if successful, OutOfSpace if at capacity, Exists if already registered
      *
      * @code
@@ -316,6 +333,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     GroupOperationStatus addWorkContractGroup(WorkContractGroup* contractGroup);
 
     /**
@@ -323,6 +341,7 @@ public:
      *
      * Removes a group from the scheduling rotation. Any work already in the group
      * remains there - this just stops the service from checking it for new work.
+     * Waits for in-flight work before releasing the service's native reference to the group.
      *
      * Important: This takes a lock and might block. Best practice is to remove
      * groups during shutdown or when a system is being disabled, not during active
@@ -336,6 +355,7 @@ public:
      * service.removeWorkContractGroup(&physicsGroup);
      * @endcode
      */
+    ENTROPY_FUNCTION()
     GroupOperationStatus removeWorkContractGroup(WorkContractGroup* contractGroup);
 
     /**
@@ -354,17 +374,20 @@ public:
      * @endcode
      * @return How many work contract groups that are currently registered in the work service.
      */
+    ENTROPY_FUNCTION()
     size_t getWorkContractGroupCount() const;
 
     /**
      * @brief The current thread count.  Ranges from 1 to max concurrency.
      * @return The thread count.
      */
+    ENTROPY_FUNCTION()
     size_t getThreadCount() const;
 
     size_t getSoftFailureCount() const;
     size_t setSoftFailureCount(size_t softFailureCount);
 
+    ENTROPY_FUNCTION()
     bool isRunning() const;
 
     /**
@@ -416,7 +439,7 @@ public:
      * Can be called from any thread.
      *
      * @param snapshot Value from mainThreadWorkSnapshot(), taken before the last poll
-     * @param deadline Latest wake time; nullopt waits for a notify only
+     * @param deadline Latest wake time; nullopt waits for a notify, or until a timer-resolution grace period ends
      *
      * @code
      * for (;;) {
@@ -457,6 +480,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     MainThreadWorkResult executeMainThreadWork(size_t maxContracts = std::numeric_limits<size_t>::max());
 
     /**
@@ -475,6 +499,7 @@ public:
      * size_t otherWork = service.executeMainThreadWork(&miscGroup, 2);
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t executeMainThreadWork(WorkContractGroup* group, size_t maxContracts = std::numeric_limits<size_t>::max());
 
     /**
@@ -492,6 +517,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     bool hasMainThreadWork() const;
 
     /**

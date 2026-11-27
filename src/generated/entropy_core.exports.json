@@ -1,0 +1,403 @@
+{
+  "format_version": 1,
+  "name": "entropy_core",
+  "prefix": "Entropy",
+  "library": "EntropyCoreC",
+  "types": [
+    {
+      "id": "record:EntropyEngine::Core::EntropyObject",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::EntropyObject"
+    },
+    {
+      "id": "record:EntropyEngine::Core::RefObject<record(EntropyEngine::Core::EntropyService)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::RefObject"
+    },
+    {
+      "id": "record:EntropyEngine::Core::RefObject<record(EntropyEngine::Core::FileSystem::IBackend)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::RefObject"
+    },
+    {
+      "id": "record:EntropyEngine::Core::RefObject<record(EntropyEngine::Core::FileSystem::IBackendHandler)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::RefObject"
+    },
+    {
+      "id": "record:EntropyEngine::Core::RefObject<record(EntropyEngine::Core::FileSystem::LocalBackend)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::RefObject"
+    },
+    {
+      "id": "record:EntropyEngine::Core::RefObject<record(EntropyEngine::Core::FileSystem::MemoryBackend)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::RefObject"
+    },
+    {
+      "id": "record:EntropyEngine::Core::EntropyService",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::EntropyService"
+    },
+    {
+      "id": "record:EntropyEngine::Core::EntropyServiceRegistry",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::EntropyServiceRegistry"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Graph::AcyclicNodeHandle<record(EntropyEngine::Core::Concurrency::WorkGraphNode)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Graph::AcyclicNodeHandle"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Debug::INamed",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Debug::INamed"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Debug::Named",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Debug::Named"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkContractHandle",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractHandle"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkContractGroup",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkContractGroup"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkGraphNode",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraphNode"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkGraph",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkGraph::WaitResult",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkGraph::WaitResult"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkService",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkService::MainThreadWorkResult",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::MainThreadWorkResult"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::WorkService::Config",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::WorkService::Config"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::IConcurrencyProvider",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::IConcurrencyProvider"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::IWorkScheduler",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::IWorkScheduler"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::IWorkScheduler::Config",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::IWorkScheduler::Config"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationStateBase<record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationStateBase"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::ChangeStamp), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(EntropyEngine::Core::FileSystem::Metadata), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IReadStream)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IWatch)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IWriteStream)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(std::vector<record(EntropyEngine::Core::FileSystem::DirectoryEntry), record(std::allocator<record(EntropyEngine::Core::FileSystem::DirectoryEntry)>)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<record(std::vector<unsigned char, record(std::allocator<unsigned char>)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::OperationState<unsigned long long, record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::OperationState"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::BatchResult), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::ChangeStamp), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::Done), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::ListPage), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::Metadata), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::ReadStream), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::Watch), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(EntropyEngine::Core::FileSystem::WriteStream), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IReadStream)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IWatch)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(std::shared_ptr<record(EntropyEngine::Core::FileSystem::IWriteStream)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(std::vector<record(EntropyEngine::Core::FileSystem::DirectoryEntry), record(std::allocator<record(EntropyEngine::Core::FileSystem::DirectoryEntry)>)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<record(std::vector<unsigned char, record(std::allocator<unsigned char>)>), record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::Concurrency::Operation<unsigned long long, record(EntropyEngine::Core::FileSystem::FileErrorInfo)>",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::Concurrency::Operation"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::FileErrorInfo",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::FileErrorInfo"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::ChangeStamp",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::ChangeStamp"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::Metadata",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::Metadata"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::MetadataUpdate",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::MetadataUpdate"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::ReadOptions",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::ReadOptions"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::WriteOptions",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::WriteOptions"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::DirectoryEntry",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::DirectoryEntry"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::ListOptions",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::ListOptions"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::PageToken",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::PageToken"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::ListPage",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::ListPage"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::Done",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::Done"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::BatchItem",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::BatchItem"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::BatchResult",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::BatchResult"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::Capabilities",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::Capabilities"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::IReadStream",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::IReadStream"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::IWriteStream",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::IWriteStream"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::IWatch",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::IWatch"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::IBackend",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackend"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::BackendResolution",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::BackendResolution"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::IBackendHandler",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::IBackendHandler"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::BackendRequest",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::BackendRequest"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::MemoryBackend",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::MemoryBackend"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::MemoryBackendHandler",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::MemoryBackendHandler"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::LocalBackend",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackend"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::LocalBackend::Config",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackend::Config"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::LocalBackendHandler",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::LocalBackendHandler"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::FileSystemService",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::FileSystemService::Config",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::FileSystemService::Config"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::ReadStream",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::ReadStream"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::WriteStream",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::WriteStream"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::WatchEvent",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::WatchEvent"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::Watch",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::Watch"
+    },
+    {
+      "id": "record:EntropyEngine::Core::FileSystem::LineChange",
+      "kind": "record",
+      "qualified": "EntropyEngine::Core::FileSystem::LineChange"
+    }
+  ]
+}

@@ -20,6 +20,7 @@
 #include <cstdint>
 
 #include "../Core/EntropyObject.h"
+#include "../TypeSystem/Annotations.h"
 #include "../TypeSystem/TypeID.h"  // for classHash()
 
 namespace EntropyEngine
@@ -63,7 +64,7 @@ struct NodeTag
  * @endcode
  */
 template <class T>
-class AcyclicNodeHandle : public EntropyEngine::Core::EntropyObject
+class ENTROPY_CLASS() AcyclicNodeHandle : public EntropyEngine::Core::EntropyObject
 {
     using GraphT = DirectedAcyclicGraph<T>;
     template <typename U>

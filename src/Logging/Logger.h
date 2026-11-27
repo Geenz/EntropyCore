@@ -18,10 +18,15 @@
 
 #pragma once
 
+#include <atomic>
+#include <condition_variable>
+#include <deque>
 #include <format>
+#include <functional>
 #include <mutex>
 #include <shared_mutex>
 #include <source_location>
+#include <thread>
 #include <unordered_set>
 #include <vector>
 
@@ -60,18 +65,25 @@ private:
     std::string _name;
     std::vector<LogSinkPtr> _sinks;
     mutable std::shared_mutex _sinkMutex;
-    LogLevel _minLevel = LogLevel::Trace;
+    std::atomic<LogLevel> _minLevel{LogLevel::Trace};
+
+    std::mutex _outputMutex;
+    std::condition_variable _outputReady;
+    std::deque<std::function<void()>> _pendingOutput;
+    bool _outputStopping = false;
+    bool _outputFinished = false;
+    std::jthread _outputThread;
 
     // Category filtering
     std::unordered_set<std::string> _disabledCategories;
     mutable std::shared_mutex _categoryMutex;
 
-    // Global logger instance
-    static Logger* s_globalLogger;
-    static std::mutex s_globalMutex;
+    struct GlobalState;
+    static GlobalState& globalState();
 
 public:
     explicit Logger(std::string name) : _name(std::move(name)) {}
+    ~Logger();
 
     /**
      * @brief Get the global logger instance
@@ -139,7 +151,7 @@ public:
      * @param level The minimum level to process
      */
     void setMinLevel(LogLevel level) {
-        _minLevel = level;
+        _minLevel.store(level, std::memory_order_relaxed);
     }
 
     /**
@@ -148,7 +160,7 @@ public:
      * @return The current minimum log level
      */
     LogLevel getMinLevel() const {
-        return _minLevel;
+        return _minLevel.load(std::memory_order_relaxed);
     }
 
     /**
@@ -212,7 +224,7 @@ public:
     void log(LogLevel level, std::string_view category, const std::string& message,
              const std::source_location& location = std::source_location::current()) {
         // Early exit if level is too low
-        if (level < _minLevel) return;
+        if (level < getMinLevel()) return;
 
         // Early exit if category is disabled
         if (!isCategoryEnabled(category)) return;
@@ -221,7 +233,7 @@ public:
         LogEntry entry(level, category, message, location);
 
         // Send to all sinks
-        writeToSinks(entry);
+        writeToSinks(std::move(entry));
     }
 
     /**
@@ -245,7 +257,7 @@ public:
     void log(LogLevel level, std::string_view category, std::format_string<Args...> fmt, Args&&... args,
              const std::source_location& location = std::source_location::current()) {
         // Early exit if level is too low
-        if (level < _minLevel) return;
+        if (level < getMinLevel()) return;
 
         // Early exit if category is disabled
         if (!isCategoryEnabled(category)) return;
@@ -257,7 +269,7 @@ public:
         LogEntry entry(level, category, std::move(message), location);
 
         // Send to all sinks
-        writeToSinks(entry);
+        writeToSinks(std::move(entry));
     }
 
     /**
@@ -345,7 +357,11 @@ public:
     void flush();
 
 private:
-    void writeToSinks(const LogEntry& entry);
+    void writeToSinks(LogEntry entry);
+    bool enqueueOutput(std::function<void()>& output, bool startWorker);
+    void flushOutput(std::vector<LogSinkPtr> sinks);
+    void runOutput();
+    void stopOutput();
 };
 
 }  // namespace Logging

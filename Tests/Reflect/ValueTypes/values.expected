@@ -1,0 +1,14 @@
+type fixture::Marked
+type fixture::Settings
+value ::fixture::Inner inner 3
+field Inner.name
+field Inner.leaf
+field Inner.count
+value ::fixture::Leaf leaf 2
+field Leaf.weight
+field Leaf.mode
+value ::fixture::Settings::Entry entry 2
+field Entry.path
+field Entry.sibling
+value ::fixture::Sibling sibling 1
+field Sibling.enabled

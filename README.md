@@ -27,7 +27,7 @@ Core utilities and concurrency building blocks for the Entropy Engine. This libr
   - Windows: MSVC (Visual Studio 2022 or newer)
   - macOS: AppleClang 15+
   - Linux: recent Clang/GCC
-- vcpkg (manifest mode). Dependencies are declared in vcpkg.json and configured via vcpkg-configuration.json.
+- vcpkg (manifest mode). The default `reflect` feature installs LLVM/Clang, Inja, and SWIG 4.5.1 on the build host. The standalone and monorepo manifests both include the SWIG overlay.
 
 ## Build
 

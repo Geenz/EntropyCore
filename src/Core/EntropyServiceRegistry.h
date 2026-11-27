@@ -16,6 +16,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "../TypeSystem/Annotations.h"
 #include "Core/EntropyService.h"
 #include "Core/HandleSlot.h"
 #include "Core/RefObject.h"
@@ -38,9 +39,10 @@ namespace Core
  * enabling generation-based validation and WeakRef support for safe cross-subsystem
  * references.
  */
-class EntropyServiceRegistry
+class ENTROPY_CLASS() EntropyServiceRegistry
 {
 public:
+    ENTROPY_FUNCTION()
     EntropyServiceRegistry() = default;
     ~EntropyServiceRegistry();
 
@@ -51,6 +53,7 @@ public:
     EntropyServiceRegistry& operator=(EntropyServiceRegistry&&) = delete;
 
     // Registration API
+    ENTROPY_FUNCTION()
     bool registerService(RefObject<EntropyService> service);
     // Preferred: register with static type to avoid dynamic RTTI lookups
     template <typename TService>
@@ -63,8 +66,8 @@ public:
     /**
      * @brief Unregister a service by type
      *
-     * Clears the service's handle stamp and removes it from the registry.
-     * The slot's generation is incremented to invalidate stale WeakRefs.
+     * Clears the service's handle stamp and removes it from the registry, so isValid() rejects it.
+     * WeakRefs to the service stay lockable while any strong reference keeps it alive.
      *
      * @return true if service was found and unregistered
      */
@@ -80,8 +83,8 @@ public:
     RefObject<T> get() const {
         auto base = get(TypeSystem::createTypeId<T>());
         if (!base) return {};
-        // Downcast with retain (ref_dynamic_cast handles the tryRetain)
-        return ref_dynamic_cast<T>(base);
+        // Lookup is by exact TypeID, so the downcast is static; ref_static_cast retains
+        return ref_static_cast<T>(base);
     }
 
     /**
@@ -110,14 +113,19 @@ public:
      */
     bool isValid(const EntropyService* service) const noexcept;
 
+    ENTROPY_FUNCTION()
     size_t serviceCount() const noexcept {
         return _slots.size();
     }
 
     // Lifecycle control (throws std::runtime_error on dependency errors)
+    ENTROPY_FUNCTION()
     void loadAll();
+    ENTROPY_FUNCTION()
     void startAll();
+    ENTROPY_FUNCTION()
     void stopAll();
+    ENTROPY_FUNCTION()
     void unloadAll();
 
 private:

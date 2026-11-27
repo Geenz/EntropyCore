@@ -1,0 +1,38 @@
+foreach(required IN ITEMS TOOL SWIG SOURCE_DIR WORK_DIR CXX GENERATOR)
+    if("${${required}}" STREQUAL "")
+        message(FATAL_ERROR "CheckSwigRepeated: ${required} is required")
+    endif()
+endforeach()
+
+function(checked)
+    execute_process(COMMAND ${ARGV} TIMEOUT 180 RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error)
+    if(NOT "${result}" STREQUAL "0")
+        message(FATAL_ERROR "Command failed (${result}): ${ARGV}\n${output}\n${error}")
+    endif()
+endfunction()
+
+set(generator_arguments -G "${GENERATOR}")
+if(GENERATOR_PLATFORM)
+    list(APPEND generator_arguments -A "${GENERATOR_PLATFORM}")
+endif()
+if(GENERATOR_TOOLSET)
+    list(APPEND generator_arguments -T "${GENERATOR_TOOLSET}")
+endif()
+checked("${CMAKE_COMMAND}" ${generator_arguments} -S "${SOURCE_DIR}/Tests/Reflect/SwigRepeated" -B "${WORK_DIR}/build"
+    "-DTOOL=${TOOL}" "-DSOURCE_DIR=${SOURCE_DIR}" "-DENTROPY_REFLECT_SWIG_EXECUTABLE=${SWIG}"
+    "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_CXX_COMPILER=${CXX}" "-DCMAKE_MAKE_PROGRAM=${MAKE_PROGRAM}"
+    "-DINSTALLED_HOST=${INSTALLED_HOST}")
+checked("${CMAKE_COMMAND}" --build "${WORK_DIR}/build" --config Release --target consumer)
+file(READ "${WORK_DIR}/build/consumer-Release.path" consumer)
+checked("${consumer}")
+execute_process(COMMAND "${CMAKE_COMMAND}" --build "${WORK_DIR}/build" --config Release --target owner --verbose
+    TIMEOUT 180 RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error)
+if(NOT "${result}" STREQUAL "0")
+    message(FATAL_ERROR "Unchanged build failed (${result})\n${output}\n${error}")
+endif()
+string(REPLACE "\\" "/" build_output "${output}${error}")
+string(REPLACE "\\" "/" swig_path "${SWIG}")
+string(FIND "${build_output}" "${swig_path}" swig_invocation)
+if(NOT swig_invocation EQUAL -1)
+    message(FATAL_ERROR "Unchanged build invoked SWIG\n${output}\n${error}")
+endif()

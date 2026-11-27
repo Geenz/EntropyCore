@@ -20,6 +20,9 @@
 #include "NodeStateManager.h"
 #include "WorkGraphEvents.h"
 
+// TEMP zone: remove after load attribution
+#include <tracy/Tracy.hpp>
+
 namespace EntropyEngine
 {
 namespace Core
@@ -35,7 +38,9 @@ WorkGraph::WorkGraph(WorkContractGroup* workContractGroup, const WorkGraphConfig
         ENTROPY_LOG_DEBUG_CAT("Concurrency", "WorkGraph constructor called");
     }
 
-    if (!_workContractGroup) {
+    RefObject<WorkContractGroup> group = _workContractGroup.lock();
+
+    if (!group) {
         throw std::invalid_argument("WorkGraph requires a valid WorkContractGroup");
     }
 
@@ -63,7 +68,7 @@ WorkGraph::WorkGraph(WorkContractGroup* workContractGroup, const WorkGraphConfig
     schedulerConfig.maxDeferredNodes = _config.maxDeferredNodes;
     schedulerConfig.enableBatchScheduling = _config.enableAdvancedScheduling;
     schedulerConfig.enableDebugLogging = _config.enableDebugLogging;
-    _scheduler = std::make_unique<NodeScheduler>(_workContractGroup, this,
+    _scheduler = std::make_unique<NodeScheduler>(group.get(), this,
                                                  _config.enableEvents ? getEventBus() : nullptr, schedulerConfig);
 
     // Set up safe scheduler callbacks with proper lifetime tracking
@@ -165,7 +170,7 @@ WorkGraph::WorkGraph(WorkContractGroup* workContractGroup, const WorkGraphConfig
     // Register callback for when contract capacity becomes available
     // This allows us to process deferred nodes at the right time
     // We process multiple rounds to keep the pipeline full
-    _capacityCallbackIt = _workContractGroup->addOnCapacityAvailable([this]() {
+    _capacityCallbackIt = group->addOnCapacityAvailable([this]() {
         CallbackGuard guard(this);
         if (_suspended.load(std::memory_order_acquire)) {
             return;  // Suspended: deferred nodes stay deferred until resume()
@@ -197,7 +202,7 @@ WorkGraph::WorkGraph(WorkContractGroup* workContractGroup, const WorkGraphConfig
 
     // Register timed deferral callback to avoid dynamic_cast in WorkService.
     // Re-arms yield-until nodes that waited for capacity.
-    _timedDeferralCallbackIt = _workContractGroup->addTimedDeferralCallback([this]() -> size_t {
+    _timedDeferralCallbackIt = group->addTimedDeferralCallback([this]() -> size_t {
         CallbackGuard guard(this);
         if (_destroyed.load(std::memory_order_acquire) || !_scheduler) {
             return 0;
@@ -225,9 +230,11 @@ WorkGraph::~WorkGraph() {
 
         // Unregister callbacks from WorkContractGroup first
         // This prevents new callbacks from being scheduled
-        if (_workContractGroup) {
-            _workContractGroup->removeOnCapacityAvailable(_capacityCallbackIt);
-            _workContractGroup->removeTimedDeferralCallback(_timedDeferralCallbackIt);
+        RefObject<WorkContractGroup> group = _workContractGroup.lock();
+
+        if (group) {
+            group->removeOnCapacityAvailable(_capacityCallbackIt);
+            group->removeTimedDeferralCallback(_timedDeferralCallbackIt);
         }
 
         // Drain any in-flight run before tearing down. Wrapper lambdas live in
@@ -238,12 +245,12 @@ WorkGraph::~WorkGraph() {
         // until executing wrappers finish, then release our remaining
         // contracts so nothing referencing this graph can run later, and
         // resume the group for its other users.
-        if (_workContractGroup && _pendingNodes.load(std::memory_order_acquire) > 0) {
+        if (group && _pendingNodes.load(std::memory_order_acquire) > 0) {
             ENTROPY_LOG_WARNING_CAT(
                 "WorkGraph", "WorkGraph destroyed with pending nodes; draining in-flight work (wait() first to avoid "
                              "this stall)");
-            _workContractGroup->stop();
-            _workContractGroup->wait();
+            group->stop();
+            group->wait();
             {
                 std::unique_lock<std::shared_mutex> lock(_graphMutex);
                 for (auto& handle : _nodeHandles) {
@@ -254,7 +261,7 @@ WorkGraph::~WorkGraph() {
                     }
                 }
             }
-            _workContractGroup->resume();
+            group->resume();
         }
 
         // Wait for all active callbacks to complete
@@ -294,13 +301,22 @@ void WorkGraph::throwIfFrozenLocked(const char* operation) const {
 
 WorkGraph::NodeHandle WorkGraph::addNodeLocked(WorkGraphNode&& node, void* userData, uint32_t pinnedLane) {
     // Caller holds _graphMutex exclusively and has passed the freeze check.
-    if (node.executionType == ExecutionType::PinnedThread &&
-        pinnedLane >= _workContractGroup->maxPinnedLanes()) {
-        // Loud and early: a node pinned to a lane nothing pumps would strand
-        // wait() at execution time, far from the mistake.
-        throw std::invalid_argument(std::format("WorkGraph::addNode: pinned lane {} out of range (maxPinnedLanes={})",
-                                                pinnedLane, _workContractGroup->maxPinnedLanes()));
+    if (node.executionType == ExecutionType::PinnedThread) {
+        RefObject<WorkContractGroup> group = _workContractGroup.lock();
+        size_t maxPinnedLanes = 0;
+
+        if (group) {
+            maxPinnedLanes = group->maxPinnedLanes();
+        }
+
+        if (pinnedLane >= maxPinnedLanes) {
+            // Loud and early: a node pinned to a lane nothing pumps would strand
+            // wait() at execution time, far from the mistake.
+            throw std::invalid_argument(std::format(
+                "WorkGraph::addNode: pinned lane {} out of range (maxPinnedLanes={})", pinnedLane, maxPinnedLanes));
+        }
     }
+
     node.userData = userData;
     node.pinnedLane = pinnedLane;
 
@@ -667,6 +683,8 @@ bool WorkGraph::scheduleNode(const NodeHandle& node) {
 }
 
 void WorkGraph::onNodeComplete(const NodeHandle& node) {
+    // TEMP zone: remove after load attribution
+    ZoneNamedN(onNodeCompleteZone, "WorkGraph::onNodeComplete", true);
     std::vector<NodeHandle> toSchedule;
     {
         // ONE shared scope covers the completion transition AND the child
@@ -697,9 +715,11 @@ void WorkGraph::onNodeComplete(const NodeHandle& node) {
         _stateManager->transitionState(node, NodeState::Executing, NodeState::Completed);
 
         // Decrement child dependency counts; collect newly-ready children
-        auto children = this->getChildren(node);
+        toSchedule = this->getChildren(node);
+        // Keep the ready prefix in child order without overwriting unvisited handles.
+        size_t readyCount = 0;
         bool suspended = _suspended.load(std::memory_order_acquire);
-        for (auto& child : children) {
+        for (const auto& child : toSchedule) {
             auto* childData = _graph.getNodeData(child);
             if (!childData) continue;
 
@@ -719,11 +739,12 @@ void WorkGraph::onNodeComplete(const NodeHandle& node) {
                         continue;
                     }
                     if (_stateManager->transitionState(child, NodeState::Ready, NodeState::Scheduled)) {
-                        toSchedule.push_back(child);
+                        toSchedule[readyCount++] = child;
                     }
                 }
             }
         }
+        toSchedule.resize(readyCount);
     }
 
     // Update counters
@@ -732,8 +753,15 @@ void WorkGraph::onNodeComplete(const NodeHandle& node) {
 
     // If all nodes are complete, notify waiters
     if (pending == 0) {
+        // TEMP zone: remove after load attribution
+        ZoneNamedN(completeNotifyZone, "WorkGraph::completeNotify", true);
         std::lock_guard<std::mutex> lock(_waitMutex);
-        _waitCondition.notify_all();
+
+        {
+            // TEMP zone: remove after load attribution
+            ZoneNamedN(notifyAllZone, "WorkGraph::completeNotify::notifyAll", true);
+            _waitCondition.notify_all();
+        }
     }
 
     // Call completion callback if set (no locks held)
@@ -777,14 +805,18 @@ WorkGraph::WaitResult WorkGraph::wait() {
         ENTROPY_LOG_DEBUG_CAT("Concurrency",
                               "WorkGraph::wait() waiting for pending nodes: " + std::to_string(_pendingNodes.load()));
     }
-    _waitCondition.wait(lock, [this]() {
-        auto pending = _pendingNodes.load(std::memory_order_acquire);
-        if (_config.enableDebugLogging && pending > 0) {
-            ENTROPY_LOG_DEBUG_CAT("Concurrency",
-                                  "WorkGraph::wait() still waiting, pending: " + std::to_string(pending));
-        }
-        return pending == 0;
-    });
+    {
+        // TEMP zone: remove after load attribution
+        ZoneNamedN(waitBlockZone, "WorkGraph::wait::block", true);
+        _waitCondition.wait(lock, [this]() {
+            auto pending = _pendingNodes.load(std::memory_order_acquire);
+            if (_config.enableDebugLogging && pending > 0) {
+                ENTROPY_LOG_DEBUG_CAT("Concurrency",
+                                      "WorkGraph::wait() still waiting, pending: " + std::to_string(pending));
+            }
+            return pending == 0;
+        });
+    }
 
     // Prepare result
     WaitResult result;

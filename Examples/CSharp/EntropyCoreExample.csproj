@@ -1,0 +1,34 @@
+<!-- C# example for the generated EntropyCore API; see Program.cs for how to run it. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="$(EntropyCoreBindingsSource)/**/*.cs" Condition="'$(EntropyCoreBindingsSource)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(EntropyCoreCDirectory)' != ''">
+    <None Include="$(EntropyCoreCDirectory)/*.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(EntropyCoreCDirectory)/*.so" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(EntropyCoreCDirectory)/*.dylib" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- Builds go through ctest -R EntropyCore.CSharpExample, which puts bin and obj in the build directory -->
+  <Target Name="RequireArtifactsPath" BeforeTargets="Restore;_GenerateRestoreGraph;Build" Condition="'$(ArtifactsPath)' == ''">
+    <Error Text="Run this example with ctest -R EntropyCore.CSharpExample (or pass --artifacts-path) so bin and obj stay out of the source tree." />
+  </Target>
+  <Target Name="RequireGeneratedBindings" BeforeTargets="Restore;_GenerateRestoreGraph;Build" Condition="'$(EntropyCoreBindingsSource)' == ''">
+    <Error Text="Enable CSharp generation on EntropyCore and run ctest -R EntropyCore.CSharpExample, or pass EntropyCoreBindingsSource from that build." />
+  </Target>
+
+</Project>

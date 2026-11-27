@@ -1,0 +1,1818 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entropy-reflect description",
+  "description": "Selected declarations of a C++ translation unit as Clang sees them, with no meaning attached to any type.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "producer", "target", "inputs", "declarations", "diagnostics"],
+  "properties": {
+    "format_version": { "const": 6 },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "clang"],
+      "properties": {
+        "tool": { "type": "string" },
+        "clang": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["triple", "data_layout", "builtins"],
+      "properties": {
+        "triple": { "type": "string" },
+        "data_layout": { "type": "string" },
+        "builtins": {
+          "description": "Every builtin type the description references, by name.",
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/builtinFacts" }
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headers", "select", "describe"],
+      "properties": {
+        "headers": { "type": "array", "items": { "type": "string" } },
+        "select": { "type": "array", "items": { "type": "string" } },
+        "describe": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "declarations": {
+      "description": "Top-level entries sorted by id. Members live inside their record or enum.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/declaration" }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/diagnostic" }
+    },
+    "reflection": {
+      "description": "Completed reflection projection. Recomputed from admitted source and registered annotations on replay.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format_version", "annotation_facts", "annotations", "selection", "records", "functions"],
+      "properties": {
+        "format_version": { "const": 1 },
+        "annotation_facts": {
+          "description": "Neutral occurrences and declaration metadata forwarded to downstream products; consumer registration and legacy vocabulary never redefine replay semantics.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["declarations", "additions", "markers", "vocabulary"],
+          "properties": {
+            "declarations": { "type": "object", "additionalProperties": { "$ref": "#/$defs/annotationDeclaration" } },
+            "additions": { "$ref": "#/properties/extensions/properties/annotations" },
+            "markers": { "$ref": "#/$defs/stringList" },
+            "vocabulary": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/annotationDefinition" }
+            }
+          }
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["value", "provenance", "marker", "tag"],
+              "properties": {
+                "value": {},
+                "binding": { "type": "array", "items": { "$ref": "#/$defs/value" } },
+                "provenance": { "type": "array" },
+                "marker": { "type": "string" },
+                "tag": { "type": "string" }
+              }
+            }
+          }
+        },
+        "selection": { "type": "object", "additionalProperties": { "$ref": "#/$defs/stringList" } },
+        "rejections": { "type": "object", "additionalProperties": { "$ref": "#/$defs/stringList" } },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "public_name", "compact_id", "aliases", "fields", "marked", "markers", "public_fields"],
+            "properties": {
+              "id": { "$ref": "#/$defs/declarationReference" },
+              "public_name": { "type": "string" },
+              "compact_id": { "type": "string" },
+              "aliases": { "$ref": "#/$defs/declarationReferences" },
+              "fields": { "$ref": "#/$defs/declarationReferences" },
+              "marked": { "type": "boolean" },
+              "markers": { "$ref": "#/$defs/stringList" },
+              "public_fields": { "$ref": "#/$defs/declarationReferences" }
+            }
+          }
+        },
+        "functions": { "$ref": "#/$defs/declarationReferences" }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facts", "annotations"],
+      "properties": {
+        "annotation_definitions": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/annotationDefinition" },
+              { "properties": { "role": false } }
+            ]
+          }
+        },
+        "facts": {
+          "type": "object",
+          "propertyNames": { "minLength": 1 },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provenance", "declarations"],
+            "properties": {
+              "provenance": { "const": "clang" },
+              "declarations": { "type": "object", "additionalProperties": { "type": "object" } }
+            }
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target", "name", "args", "provenance"],
+            "properties": {
+              "target": { "$ref": "#/$defs/declarationReference" },
+              "name": { "type": "string", "minLength": 1 },
+              "owner": { "type": "string", "minLength": 1 },
+              "args": { "type": "array", "items": { "$ref": "#/$defs/annotationValue" } },
+              "provenance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "provider"],
+                "properties": {
+                  "kind": { "const": "programmatic" },
+                  "provider": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "annotationDeclaration": {
+      "description": "Source metadata retained by completed annotation products. Source constants and binding operands have identical shapes; occurrence ranges are checked by annotation admission.",
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "qualified": { "type": "string" },
+        "signature_key": { "type": "string" },
+        "owner": { "$ref": "#/$defs/declarationReference" },
+        "scopes": {
+          "description": "Annotation consumers preserve available scope metadata without requiring missing legacy compiler facts.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": { "$ref": "#/$defs/scope/properties/kind" },
+              "name": { "$ref": "#/$defs/scope/properties/name" },
+              "inline": { "$ref": "#/$defs/scope/properties/inline" }
+            }
+          }
+        },
+        "location": { "$ref": "#/$defs/nullableLocation" },
+        "scoped": { "type": "boolean" },
+        "value": {},
+        "access": { "$ref": "#/$defs/access" },
+        "params": {
+          "type": "array",
+          "items": { "type": "object", "required": ["name"], "properties": { "name": { "$ref": "#/$defs/nullableString" } } }
+        },
+        "annotations": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["name", "args", "occurrences", "binding"],
+            "properties": {
+              "name": { "type": "string" },
+              "location": { "$ref": "#/$defs/nullableLocation" },
+              "parameters": { "$ref": "#/$defs/annotationParameters" },
+              "args": { "type": "array", "items": { "$ref": "#/$defs/annotationOperand" } },
+              "binding": { "type": "array", "items": { "$ref": "#/$defs/annotationOperand" } },
+              "occurrences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "begin", "arguments", "end"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "begin": { "type": "integer", "minimum": 0 },
+                    "arguments": { "type": "integer", "minimum": 0 },
+                    "end": { "type": "integer", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "annotationDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "owner", "marker", "tag", "targets", "arguments"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "marker": { "type": "string" },
+        "tag": { "type": "string" },
+        "targets": { "$ref": "#/$defs/stringList" },
+        "arguments": {
+          "type": "array",
+          "items": { "enum": ["string", "boolean", "integer", "unsigned_integer", "floating_point", "declaration"] }
+        },
+        "composite": { "type": "boolean" },
+        "role": { "type": "string" }
+      }
+    },
+    "declarationReference": { "type": "string", "x-declaration-reference": true },
+    "annotationValue": {
+      "description": "Programmatic declaration operands need only a semantic id; compiler spelling and specialization metadata remain optional.",
+      "anyOf": [{ "$ref": "#/$defs/value" }, { "$ref": "#/$defs/declarationValue" }]
+    },
+    "declarationValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "const": "decl" },
+        "id": { "$ref": "#/$defs/declarationReference" },
+        "qualified": { "type": "string" },
+        "specialization": { "type": "boolean" },
+        "integer": { "type": "string" },
+        "evaluated": { "$ref": "#/$defs/value" }
+      }
+    },
+    "nullableDeclarationReference": { "type": ["string", "null"], "x-declaration-reference": true },
+    "declarationReferences": { "type": "array", "items": { "$ref": "#/$defs/declarationReference" } },
+    "nullableString": { "type": ["string", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "count": { "type": ["integer", "null"], "minimum": 0 },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "stringList": { "type": "array", "items": { "type": "string" } },
+    "level": { "enum": ["name", "reference", "full"] },
+    "entryLevel": { "enum": ["reference", "full"] },
+    "access": { "enum": ["public", "protected", "private", null] },
+    "refQualifier": { "enum": ["none", "lvalue", "rvalue"] },
+    "builtinFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "align", "signed"],
+      "properties": {
+        "size": { "$ref": "#/$defs/count" },
+        "align": { "$ref": "#/$defs/count" },
+        "signed": { "$ref": "#/$defs/nullableBoolean" }
+      }
+    },
+    "location": {
+      "description": "file is relative to the source root or is the include spelling Clang suggests.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "column"],
+      "properties": {
+        "file": { "type": "string" },
+        "line": { "$ref": "#/$defs/count" },
+        "column": { "$ref": "#/$defs/count" }
+      }
+    },
+    "nullableLocation": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/location" }]
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "message", "location"],
+      "properties": {
+        "severity": { "enum": ["note", "warning", "error"] },
+        "message": { "type": "string" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "scope": {
+      "description": "Declaration context. For a named context, qualified is the lookup prefix used in child qualified names, omitting inline namespace names but including class specialization arguments. It is null for an unnamed context and independent of the opaque declaration id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "inline", "id", "qualified"],
+      "properties": {
+        "kind": { "enum": ["namespace", "record", "function"] },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "inline": { "type": "boolean" },
+        "id": { "$ref": "#/$defs/nullableDeclarationReference" },
+        "qualified": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "scopes": { "type": "array", "items": { "$ref": "#/$defs/scope" } },
+    "value": {
+      "description": "Evaluated value of a constant. A constant that names a declaration is a decl; an enumerator that stands for an integer template argument keeps that integer. A struct constant is an aggregate of its bases then its fields in declaration order, an array constant an aggregate of its elements, and a union constant a union of its active member's id and value; an element with no description form is null and a note in diagnostics says why.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "enum": ["int", "uint", "float"] },
+            "value": { "type": "string" }
+          },
+          "allOf": [
+            { "if": { "properties": { "kind": { "const": "int" } } },
+              "then": { "properties": { "value": { "pattern": "^-?(0|[1-9][0-9]*)$" } } } },
+            { "if": { "properties": { "kind": { "const": "uint" } } },
+              "then": { "properties": { "value": { "pattern": "^(0|[1-9][0-9]*)$" } } } },
+            { "if": { "properties": { "kind": { "const": "float" } } },
+              "then": { "properties": { "value": { "pattern": "^-?(inf|nan(\\(0x[0-9a-f]+\\))?|[0-9]+(\\.[0-9]+)?([eE][-+]?[0-9]+)?)$" } } } }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value", "encoding", "code_unit_width", "code_units"],
+          "description": "String code units preserve the compiler literal exactly, excluding its implicit terminator. value is its strict Unicode decoding, or null when decoding is unavailable.",
+          "properties": {
+            "kind": { "const": "string" },
+            "value": { "type": ["string", "null"] },
+            "encoding": { "enum": ["ordinary", "utf8", "utf16", "utf32", "wide"] },
+            "code_unit_width": { "enum": [8, 16, 32] },
+            "code_units": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 4294967295 } }
+          },
+          "allOf": [
+            { "if": { "properties": { "code_unit_width": { "const": 8 } } },
+              "then": { "properties": { "code_units": { "items": { "maximum": 255 } } } } },
+            { "if": { "properties": { "code_unit_width": { "const": 16 } } },
+              "then": { "properties": { "code_units": { "items": { "maximum": 65535 } } } } }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "const": "bool" },
+            "value": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "null" }
+          }
+        },
+        {
+          "$ref": "#/$defs/declarationValue",
+          "required": ["qualified", "specialization"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "values"],
+          "properties": {
+            "kind": { "const": "aggregate" },
+            "values": { "type": "array", "items": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/value" }] } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "member", "value"],
+          "properties": {
+            "kind": { "const": "union" },
+            "member": { "type": "string", "description": "Id of the active member field." },
+            "value": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/value" }] }
+          }
+        }
+      ]
+    },
+    "constant": {
+      "description": "text is kept for diagnostics only; value is null when evaluation is not requested, the value is unavailable or unrepresentable, or its host-specific context must be withheld.",
+      "$ref": "#/$defs/annotationOperand",
+      "required": ["text"],
+      "properties": { "value": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/value" }] } }
+    },
+    "annotationOperand": {
+      "description": "A typed compiler value, with source spelling only when it came from source text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "text": { "type": "string" },
+        "identity": { "type": "string" },
+        "value": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/annotationValue" }] }
+      }
+    },
+    "nullableConstant": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/constant" }]
+    },
+    "annotationParameters": {
+      "description": "Parameter names at this written annotation occurrence, in declaration order. Missing legacy or programmatic context uses the described callable's names. Null entries denote unnamed parameters.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/nullableString" }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "args", "location"],
+      "properties": {
+        "name": { "type": "string" },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/constant" } },
+        "parameters": { "$ref": "#/$defs/annotationParameters" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "annotations": { "type": "array", "items": { "$ref": "#/$defs/annotation" } },
+    "nullableAnnotations": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/annotations" }]
+    },
+    "attribute": {
+      "description": "kind is Clang's attribute class; name is the normalized spelling when the attribute has one. text is null for implicit attributes and for annotate, whose arguments are in annotations.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "syntax", "implicit", "inherited", "text"],
+      "properties": {
+        "kind": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "syntax": {
+          "enum": [
+            "gnu",
+            "cxx11",
+            "c23",
+            "declspec",
+            "microsoft",
+            "keyword",
+            "pragma",
+            "context_sensitive_keyword",
+            "hlsl_annotation",
+            "implicit",
+            "unknown"
+          ]
+        },
+        "implicit": { "type": "boolean" },
+        "inherited": { "type": "boolean" },
+        "text": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } },
+    "nullableAttributes": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/attributes" }]
+    },
+    "doc": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["brief", "detail", "params", "returns"],
+          "properties": {
+            "brief": { "$ref": "#/$defs/nullableString" },
+            "detail": { "$ref": "#/$defs/nullableString" },
+            "params": { "type": "object", "additionalProperties": { "type": "string" } },
+            "returns": { "$ref": "#/$defs/nullableString" }
+          }
+        }
+      ]
+    },
+    "explicitSpecifier": {
+      "description": "Clang explicit-specifier facts. Dependent and failed conditions have no boolean value; specified distinguishes an absent specifier from explicit(false).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "value", "specified", "expression"],
+      "properties": {
+        "state": { "enum": ["known", "dependent", "failed"] },
+        "value": { "$ref": "#/$defs/nullableBoolean" },
+        "specified": { "type": "boolean" },
+        "expression": { "$ref": "#/$defs/nullableString" },
+        "identity": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "const": "known" } } },
+          "then": { "properties": { "value": { "type": "boolean" } } },
+          "else": { "properties": { "value": { "type": "null" } } }
+        }
+      ]
+    },
+    "noexcept": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "nothrow", "expression"],
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "dynamic_none",
+                "dynamic",
+                "ms_any",
+                "nothrow",
+                "noexcept",
+                "dependent_noexcept",
+                "noexcept_false",
+                "noexcept_true",
+                "unevaluated",
+                "uninstantiated",
+                "unparsed",
+                "unknown"
+              ]
+            },
+            "nothrow": { "$ref": "#/$defs/nullableBoolean" },
+            "expression": { "$ref": "#/$defs/nullableString" },
+        "identity": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "typeNode": {
+      "description": "One node per sugar step; const, volatile and restrict are local qualifiers. effective_* include qualifiers carried by sugar; unqualified_canonical is Clang canonical spelling without top-level qualifiers.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "spelling", "canonical", "unqualified_canonical", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "builtin",
+            "pointer",
+            "block_pointer",
+            "lvalue_reference",
+            "rvalue_reference",
+            "member_pointer",
+            "array",
+            "vector",
+            "matrix",
+            "address_space",
+            "typeof",
+            "transform",
+            "pack_index",
+            "substituted_pack",
+            "complex",
+            "function",
+            "record",
+            "enum",
+            "alias",
+            "using",
+            "attributed",
+            "decltype",
+            "deduced",
+            "pack_expansion",
+            "atomic",
+            "bit_int",
+            "template_parameter",
+            "objc_object_pointer",
+            "dependent_name",
+            "dependent_specialization",
+            "sugar",
+            "other"
+          ]
+        },
+        "spelling": { "type": "string" },
+        "canonical": { "type": "string" },
+        "unqualified_canonical": { "type": "string" },
+        "canonical_identity": { "type": "string", "minLength": 1, "description": "Compiler structural canonical type identity, independent of bound parameter names and presentation spelling." },
+        "argument_state": { "enum": ["known", "unavailable"], "description": "Availability of optional converted alias arguments; the canonical target remains authoritative." },
+        "unqualified_identity": { "type": "string", "minLength": 1, "description": "Compiler structural canonical type identity without top-level cv/restrict qualifiers." },
+        "effective_const": { "type": "boolean" },
+        "effective_volatile": { "type": "boolean" },
+        "effective_restrict": { "type": "boolean" },
+        "const": { "type": "boolean" },
+        "volatile": { "type": "boolean" },
+        "restrict": { "type": "boolean" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "pointee": { "$ref": "#/$defs/typeNode" },
+        "referee": { "$ref": "#/$defs/typeNode" },
+        "written_referee": { "$ref": "#/$defs/typeNode" },
+        "class": { "$ref": "#/$defs/nullableTypeNode" },
+        "element": { "$ref": "#/$defs/typeNode" },
+        "extent": { "$ref": "#/$defs/nullableInteger" },
+        "extent_expression": { "$ref": "#/$defs/constant" },
+        "count": { "type": "integer" },
+        "operation": { "type": "integer" },
+        "index_expression": { "$ref": "#/$defs/constant" },
+        "count_expression": { "$ref": "#/$defs/constant" },
+        "rows": { "type": "integer" },
+        "columns": { "type": "integer" },
+        "row_expression": { "$ref": "#/$defs/constant" },
+        "column_expression": { "$ref": "#/$defs/constant" },
+        "address_expression": { "$ref": "#/$defs/constant" },
+        "bits_expression": { "$ref": "#/$defs/constant" },
+        "operand": { "$ref": "#/$defs/constant" },
+        "unqualified": { "type": "boolean" },
+        "keyword": { "type": "string" },
+        "constraint": {
+          "type": "object", "additionalProperties": false, "required": ["declaration", "args"],
+          "properties": { "declaration": { "type": "string", "minLength": 1 },
+                          "args": { "type": "array", "items": { "$ref": "#/$defs/templateArgument" } } }
+        },
+        "vector_kind": { "type": "string" },
+        "return": { "$ref": "#/$defs/typeNode" },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/typeNode" } },
+        "variadic": { "type": "boolean" },
+        "noexcept": { "$ref": "#/$defs/noexcept" },
+        "method_const": { "type": "boolean" },
+        "method_volatile": { "type": "boolean" },
+        "ref_qualifier": { "$ref": "#/$defs/refQualifier" },
+        "calling_convention": { "type": "string" },
+        "id": { "$ref": "#/$defs/nullableDeclarationReference" },
+        "qualified": { "$ref": "#/$defs/nullableString" },
+        "access": { "$ref": "#/$defs/access" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "args": { "$ref": "#/$defs/nullableTemplateArguments" },
+        "using": { "type": "boolean" },
+        "target": { "$ref": "#/$defs/typeNode" },
+        "attribute": { "type": "string" },
+        "modified": { "$ref": "#/$defs/typeNode" },
+        "equivalent": { "$ref": "#/$defs/typeNode" },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "expression": { "type": "string" },
+        "underlying": { "$ref": "#/$defs/nullableTypeNode" },
+        "deduced": { "$ref": "#/$defs/nullableTypeNode" },
+        "pattern": { "$ref": "#/$defs/typeNode" },
+        "value": { "$ref": "#/$defs/typeNode" },
+        "bits": { "type": "integer" },
+        "signed": { "type": "boolean" },
+        "depth": { "type": "integer" },
+        "index": { "type": "integer" },
+        "pack": { "type": "boolean" },
+        "clang_class": { "type": "string" },
+        "dependent": { "type": "boolean" },
+        "qualifier": { "type": "string" },
+        "qualifier_type": { "$ref": "#/$defs/nullableTypeNode" },
+        "head": { "$ref": "#/$defs/templateHead" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "builtin" } } },
+          "then": {
+            "required": ["name"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "name"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["pointer", "block_pointer"] } } },
+          "then": {
+            "required": ["pointee"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "pointee"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["lvalue_reference", "rvalue_reference"] } } },
+          "then": {
+            "required": ["referee"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "referee", "written_referee"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "member_pointer" } } },
+          "then": {
+            "required": ["class", "pointee"],
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "class", "pointee"]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "array" } } },
+          "then": {
+            "required": ["element", "extent"],
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "element", "extent", "extent_expression"]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "vector" } } },
+          "then": {
+            "required": ["element", "vector_kind"],
+            "oneOf": [{ "required": ["count"] }, { "required": ["count_expression"] }],
+            "propertyNames": {
+              "enum": [
+                "kind",
+                "spelling",
+                "canonical",
+                "unqualified_canonical", "canonical_identity", "unqualified_identity",
+                "effective_const",
+                "effective_volatile",
+                "effective_restrict",
+                "const",
+                "volatile",
+                "restrict",
+                "element",
+                "count",
+                "count_expression",
+                "vector_kind"
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "matrix" } } },
+          "then": {
+            "required": ["element"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "element", "rows", "columns", "row_expression", "column_expression"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "address_space" } } },
+          "then": {
+            "required": ["pointee", "address_expression"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "pointee", "address_expression"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "typeof" } } },
+          "then": {
+            "required": ["expression", "operand", "unqualified", "underlying"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "expression", "operand", "unqualified", "underlying"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "transform" } } },
+          "then": {
+            "required": ["operation", "target", "underlying"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "operation", "target", "underlying"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "pack_index" } } },
+          "then": {
+            "required": ["pattern", "index_expression", "params"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "pattern", "index_expression", "params"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "substituted_pack" } } },
+          "then": {
+            "required": ["args"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "args"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "complex" } } },
+          "then": {
+            "required": ["element"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "element"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "function" } } },
+          "then": {
+            "required": [
+              "return",
+              "params",
+              "variadic",
+              "noexcept",
+              "method_const",
+              "method_volatile",
+              "ref_qualifier",
+              "calling_convention"
+            ],
+            "propertyNames": {
+              "enum": [
+                "kind",
+                "spelling",
+                "canonical",
+                "unqualified_canonical", "canonical_identity", "unqualified_identity",
+                "effective_const",
+                "effective_volatile",
+                "effective_restrict",
+                "const",
+                "volatile",
+                "restrict",
+                "return",
+                "params",
+                "variadic",
+                "noexcept",
+                "method_const",
+                "method_volatile",
+                "ref_qualifier",
+                "calling_convention"
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "record" } } },
+          "then": {
+            "required": ["id", "qualified", "args"],
+            "properties": { "id": { "type": "string" }, "qualified": { "type": "string" } },
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "id", "qualified", "args"]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "enum" } } },
+          "then": {
+            "required": ["id", "qualified"],
+            "properties": { "id": { "type": "string" }, "qualified": { "type": "string" } },
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "id", "qualified"]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "alias" } } },
+          "then": {
+            "required": ["id", "qualified", "using", "args", "target"],
+            "propertyNames": {
+              "enum": [
+                "kind",
+                "spelling",
+                "canonical",
+                "unqualified_canonical", "canonical_identity", "unqualified_identity",
+                "effective_const",
+                "effective_volatile",
+                "effective_restrict",
+                "const",
+                "volatile",
+                "restrict",
+                "id",
+                "qualified",
+                "using",
+                "args",
+                "argument_state",
+                "target"
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "using" } } },
+          "then": {
+            "required": ["qualified", "access", "scopes", "target"],
+            "properties": {
+              "qualified": { "type": "string" },
+              "access": { "$ref": "#/$defs/access" },
+              "scopes": { "$ref": "#/$defs/scopes" }
+            },
+            "propertyNames": {
+              "enum": [
+                "kind",
+                "spelling",
+                "canonical",
+                "unqualified_canonical", "canonical_identity", "unqualified_identity",
+                "effective_const",
+                "effective_volatile",
+                "effective_restrict",
+                "const",
+                "volatile",
+                "restrict",
+                "qualified",
+                "access",
+                "scopes",
+                "target"
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "attributed" } } },
+          "then": {
+            "required": ["attribute", "modified", "equivalent", "annotations"],
+            "propertyNames": {
+              "enum": [
+                "kind",
+                "spelling",
+                "canonical",
+                "unqualified_canonical", "canonical_identity", "unqualified_identity",
+                "effective_const",
+                "effective_volatile",
+                "effective_restrict",
+                "const",
+                "volatile",
+                "restrict",
+                "attribute",
+                "modified",
+                "equivalent",
+                "annotations"
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "decltype" } } },
+          "then": {
+            "required": ["expression", "underlying"],
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "expression", "underlying"]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "deduced" } } },
+          "then": {
+            "required": ["deduced"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "deduced", "keyword", "constraint", "head"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "pack_expansion" } } },
+          "then": {
+            "required": ["pattern"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "pattern"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "atomic" } } },
+          "then": {
+            "required": ["value"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "value"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "bit_int" } } },
+          "then": {
+            "required": ["signed"],
+            "oneOf": [{ "required": ["bits"] }, { "required": ["bits_expression"] }],
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "bits", "bits_expression", "signed"]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "template_parameter" } } },
+          "then": {
+            "required": ["name", "depth", "index", "pack"],
+            "propertyNames": {
+              "enum": [
+                "kind",
+                "spelling",
+                "canonical",
+                "unqualified_canonical", "canonical_identity", "unqualified_identity",
+                "effective_const",
+                "effective_volatile",
+                "effective_restrict",
+                "const",
+                "volatile",
+                "restrict",
+                "name",
+                "depth",
+                "index",
+                "pack"
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "objc_object_pointer" } } },
+          "then": {
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "dependent_name" } } },
+          "then": {
+            "required": ["name", "qualifier", "qualifier_type"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "name", "qualifier", "qualifier_type"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "dependent_specialization" } } },
+          "then": {
+            "required": ["name", "args"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "name", "args", "head"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "sugar" } } },
+          "then": {
+            "required": ["clang_class", "target"],
+            "propertyNames": { "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "clang_class", "target"] }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "other" } } },
+          "then": {
+            "required": ["clang_class"],
+            "propertyNames": {
+              "enum": ["kind", "spelling", "canonical", "unqualified_canonical", "canonical_identity", "unqualified_identity", "effective_const", "effective_volatile", "effective_restrict", "const", "volatile", "restrict", "clang_class", "dependent"]
+            }
+          }
+        }
+      ]
+    },
+    "nullableTypeNode": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/typeNode" }]
+    },
+    "templateHead": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["kind", "depth", "index", "args", "identity"],
+          "properties": { "kind": { "const": "parameter_pack" }, "depth": { "type": "integer" }, "index": { "type": "integer" },
+                          "args": { "type": "array", "items": { "$ref": "#/$defs/templateArgument" } }, "identity": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "candidates"],
+          "properties": { "kind": { "const": "overload" }, "candidates": { "type": "array", "items": { "$ref": "#/$defs/declarationReference" } } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "name"],
+          "properties": { "kind": { "const": "assumed" }, "name": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "name"],
+          "properties": { "kind": { "const": "builtin" }, "name": { "type": "string", "minLength": 1 } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "id"],
+          "properties": { "kind": { "const": "declaration" }, "id": { "$ref": "#/$defs/declarationReference" } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "parameter_kind", "depth", "index"],
+          "properties": { "kind": { "const": "parameter" }, "parameter_kind": { "const": "template" },
+                          "depth": { "type": "integer" }, "index": { "type": "integer" } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind"],
+          "properties": { "kind": { "enum": ["dependent", "unavailable"] },
+                          "name": { "type": "string" }, "qualifier_type": { "$ref": "#/$defs/typeNode" } } }
+      ]
+    },
+    "templateArgument": {
+      "description": "Written arguments first, then the ones taken from defaults, marked defaulted.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "defaulted", "type"],
+          "properties": {
+            "kind": { "const": "type" },
+            "defaulted": { "type": "boolean" },
+            "type": { "$ref": "#/$defs/typeNode" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "defaulted", "value", "value_state", "type", "deduced"],
+          "properties": {
+            "kind": { "const": "value" },
+            "defaulted": { "type": "boolean" },
+            "value": { "$ref": "#/$defs/constant" },
+            "value_state": { "enum": ["known", "dependent", "unavailable"] },
+            "type": { "$ref": "#/$defs/nullableTypeNode" },
+            "deduced": { "type": "boolean" },
+            "access": { "$ref": "#/$defs/access" },
+            "scopes": { "$ref": "#/$defs/scopes" },
+            "address": { "type": "boolean" },
+            "cast": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "defaulted", "qualified", "access", "scopes"],
+          "properties": {
+            "kind": { "const": "template" },
+            "defaulted": { "type": "boolean" },
+            "qualified": { "type": "string" },
+            "head": { "$ref": "#/$defs/templateHead" },
+            "access": { "$ref": "#/$defs/access" },
+            "scopes": { "$ref": "#/$defs/scopes" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "defaulted", "args"],
+          "properties": {
+            "kind": { "const": "pack" },
+            "defaulted": { "type": "boolean" },
+            "args": { "$ref": "#/$defs/templateArguments" }
+          }
+        }
+      ]
+    },
+    "templateArguments": { "type": "array", "items": { "$ref": "#/$defs/templateArgument" } },
+    "nullableTemplateArguments": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/templateArguments" }]
+    },
+    "templateParameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "depth", "index", "pack", "type", "default"],
+      "properties": {
+        "kind": { "enum": ["type", "value", "template"] },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "depth": { "type": "integer" },
+        "index": { "type": "integer" },
+        "pack": { "type": "boolean" },
+        "type": { "$ref": "#/$defs/nullableTypeNode" },
+        "params": { "$ref": "#/$defs/templateParameters" },
+        "default": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/templateArgument" }] }
+      }
+    },
+    "templateParameters": { "type": "array", "items": { "$ref": "#/$defs/templateParameter" } },
+    "nullableTemplateParameters": {
+      "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/templateParameters" }]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "original_type", "signature_type", "default", "annotations", "attributes", "adl_friend_owner"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nullableString" },
+        "type": { "$ref": "#/$defs/typeNode" },
+        "original_type": { "$ref": "#/$defs/typeNode" },
+        "adl_friend_owner": { "type": ["boolean", "null"] },
+        "signature_type": { "$ref": "#/$defs/typeNode" },
+        "default": { "$ref": "#/$defs/nullableConstant" },
+        "default_nothrow": { "description": "Compiler evaluation effect of a requested, parsed parameter default; null when unqueried/dependent and absent in older descriptions.", "type": ["boolean", "null"] },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" }
+      }
+    },
+    "function": {
+      "description": "Free functions, methods, constructors, destructors, conversions and operators; overloads are siblings.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "signature_key",
+        "dependent",
+        "adl_only",
+        "adl_calls",
+        "friend_owner",
+        "scopes",
+        "described",
+        "selected_by",
+        "access",
+        "operator",
+        "return",
+        "params",
+        "static",
+        "const",
+        "volatile",
+        "ref_qualifier",
+        "virtual",
+        "pure",
+        "override",
+        "final",
+        "overrides",
+        "explicit_specifier",
+        "constexpr",
+        "consteval",
+        "inline",
+        "deleted",
+        "defaulted",
+        "implicit",
+        "variadic",
+        "noexcept",
+        "calling_convention",
+        "constraints",
+        "constraint_expressions",
+        "inherited_from",
+        "template",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "enum": ["function", "method", "constructor", "destructor", "conversion"] },
+        "specialization_kind": {
+          "enum": ["undeclared", "implicit_instantiation", "explicit_specialization",
+            "explicit_instantiation_declaration", "explicit_instantiation_definition", "unknown"]
+        },
+        "instantiated_from": { "$ref": "#/$defs/declarationReference" },
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "qualified": { "type": "string" },
+        "signature_key": { "type": "string" },
+        "linkage": { "enum": ["none", "internal", "unique_external", "visible_none", "module", "external", "unavailable"] },
+        "cpp_name": { "type": ["string", "null"], "description": "Compiler nameable qualified callee, including leading ::. Null for internal, local, anonymous or ADL-only declarations." },
+        "semantic_state": { "enum": ["known", "unavailable"], "description": "Whether optional completion supports the callable facts; unavailable recovery flags must not be used as admission facts." },
+        "dependent": { "type": "boolean" },
+        "adl_only": { "type": "boolean" },
+        "adl_calls": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["arity", "state"],
+            "properties": {
+              "arity": { "type": "integer" },
+              "state": { "enum": ["resolved", "ambiguous", "no_viable", "deleted", "wrong_target", "error"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "direct_calls": {
+          "$ref": "#/$defs/function/properties/adl_calls",
+          "description": "Compiler overload outcomes for direct calls with omitted defaults and constructor initialization, using declared argument types and receiver qualifiers. Requested for a nondependent callable when it or its declaring record is selected or explicitly described."
+        },
+        "friend_owner": { "$ref": "#/$defs/nullableDeclarationReference" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "$ref": "#/$defs/entryLevel" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "access": { "$ref": "#/$defs/access" },
+        "operator": { "$ref": "#/$defs/nullableString" },
+        "return": { "$ref": "#/$defs/typeNode" },
+        "params": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
+        "static": { "type": "boolean" },
+        "const": { "type": "boolean" },
+        "volatile": { "type": "boolean" },
+        "ref_qualifier": { "$ref": "#/$defs/refQualifier" },
+        "virtual": { "type": "boolean" },
+        "pure": { "type": "boolean" },
+        "override": { "type": "boolean" },
+        "final": { "type": "boolean" },
+        "overrides": { "$ref": "#/$defs/declarationReferences" },
+        "explicit_specifier": { "$ref": "#/$defs/explicitSpecifier" },
+        "constexpr": { "$ref": "#/$defs/nullableBoolean" },
+        "consteval": { "type": "boolean" },
+        "inline": { "type": "boolean" },
+        "deleted": { "type": ["boolean", "null"] },
+        "defaulted": { "type": "boolean" },
+        "implicit": { "type": "boolean" },
+        "variadic": { "type": "boolean" },
+        "noexcept": { "$ref": "#/$defs/noexcept" },
+        "calling_convention": { "$ref": "#/$defs/nullableString" },
+        "constraints": { "enum": ["none", "satisfied", "unsatisfied", "dependent", "not_queried", "error"] },
+        "constraint_expressions": { "$ref": "#/$defs/stringList" },
+        "inherited_from": { "$ref": "#/$defs/nullableDeclarationReference" },
+        "template": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["params", "primary", "args", "specializations"],
+              "properties": {
+                "params": { "$ref": "#/$defs/nullableTemplateParameters" },
+                "primary": { "$ref": "#/$defs/nullableDeclarationReference" },
+                "partial": { "$ref": "#/$defs/nullableDeclarationReference" },
+                "specialization_kind": {
+                  "enum": [null, "undeclared", "implicit_instantiation", "explicit_specialization",
+                    "explicit_instantiation_declaration", "explicit_instantiation_definition", "partial_specialization", "unknown"]
+                },
+                "args": { "$ref": "#/$defs/nullableTemplateArguments" },
+                "specializations": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/declarationReferences" }] }
+              }
+            }
+          ]
+        },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "field": {
+      "description": "A data member; static data members have static true and no offset.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "type",
+        "access",
+        "static",
+        "mutable",
+        "constexpr",
+        "bit_width",
+        "offset_bits",
+        "default",
+        "selected_by",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "field" },
+        "instantiated_from": { "$ref": "#/$defs/declarationReference" },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "type": { "$ref": "#/$defs/typeNode" },
+        "access": { "$ref": "#/$defs/access" },
+        "static": { "type": "boolean" },
+        "mutable": { "type": "boolean" },
+        "constexpr": { "type": "boolean" },
+        "bit_width": { "$ref": "#/$defs/count" },
+        "offset_bits": { "$ref": "#/$defs/count" },
+        "default": { "$ref": "#/$defs/nullableConstant" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "specialMember": {
+      "description": "Operation selected by Sema for a mutable object; copying uses a const lvalue argument and moving an rvalue. Member details are null when no member was selected; resolution also distinguishes ambiguity.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exists", "resolution", "implicit", "deleted", "defaulted", "trivial", "virtual", "access", "noexcept"],
+      "properties": {
+        "exists": { "type": ["boolean", "null"] },
+        "resolution": {
+          "description": "The optional compiler query outcome. failed preserves an unavailable result, including opaque substitution failures; it does not establish deletion or absence.",
+          "enum": ["success", "ambiguous", "missing_or_deleted", "failed"]
+        },
+        "implicit": { "$ref": "#/$defs/nullableBoolean" },
+        "deleted": { "$ref": "#/$defs/nullableBoolean" },
+        "defaulted": { "$ref": "#/$defs/nullableBoolean" },
+        "trivial": { "$ref": "#/$defs/nullableBoolean" },
+        "virtual": { "$ref": "#/$defs/nullableBoolean" },
+        "access": { "$ref": "#/$defs/access" },
+        "noexcept": { "$ref": "#/$defs/nullableBoolean" }
+      }
+    },
+    "facts": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "abstract",
+            "polymorphic",
+            "final",
+            "aggregate",
+            "standard_layout",
+            "trivially_copyable",
+            "trivial",
+            "empty",
+            "literal",
+            "special_members"
+          ],
+          "properties": {
+            "abstract": { "type": "boolean" },
+            "polymorphic": { "type": "boolean" },
+            "final": { "type": "boolean" },
+            "aggregate": { "type": "boolean" },
+            "standard_layout": { "type": "boolean" },
+            "trivially_copyable": { "$ref": "#/$defs/nullableBoolean" },
+            "trivial": { "$ref": "#/$defs/nullableBoolean" },
+            "empty": { "type": "boolean" },
+            "literal": { "$ref": "#/$defs/nullableBoolean" },
+            "special_members": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "default_constructor",
+                "copy_constructor",
+                "move_constructor",
+                "copy_assignment",
+                "move_assignment",
+                "destructor"
+              ],
+              "properties": {
+                "default_constructor": { "$ref": "#/$defs/specialMember" },
+                "copy_constructor": { "$ref": "#/$defs/specialMember" },
+                "move_constructor": { "$ref": "#/$defs/specialMember" },
+                "copy_assignment": { "$ref": "#/$defs/specialMember" },
+                "move_assignment": { "$ref": "#/$defs/specialMember" },
+                "destructor": { "$ref": "#/$defs/specialMember" }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "access", "virtual", "offset"],
+      "properties": {
+        "type": { "$ref": "#/$defs/typeNode" },
+        "access": { "$ref": "#/$defs/access" },
+        "virtual": { "type": "boolean" },
+        "offset": {
+          "description": "Byte offset of this base subobject, or null when layout is unavailable.",
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "record": {
+      "description": "Members are present at full level only; facts and layout need a complete, non-dependent record. Below full level, referenced_members holds the ids of the members that constants, overrides or templates refer to.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "scopes",
+        "described",
+        "selected_by",
+        "access",
+        "tag",
+        "name_hidden",
+        "complete",
+        "template",
+        "args",
+        "bases",
+        "base_conversions",
+        "facts",
+        "layout",
+        "fields",
+        "constructors",
+        "destructors",
+        "methods",
+        "destructor",
+        "nested",
+        "referenced_members",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "record" },
+        "specialization_kind": {
+          "enum": ["undeclared", "implicit_instantiation", "explicit_specialization",
+            "explicit_instantiation_declaration", "explicit_instantiation_definition", "unknown"]
+        },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "qualified": { "type": "string" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "$ref": "#/$defs/level" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "access": { "$ref": "#/$defs/access" },
+        "tag": { "enum": ["struct", "class", "union", "__interface"] },
+        "name_hidden": {
+          "type": "boolean",
+          "description": "Whether a non-type declaration in the same scope shares this name, so C++ must spell the type with its tag keyword."
+        },
+        "complete": { "type": "boolean", "description": "Whether a valid complete definition is available. When false, semantic_state distinguishes a known incomplete declaration from failed optional completion." },
+        "semantic_state": { "enum": ["known", "unavailable"], "description": "Whether optional compiler completion supports the record facts. An incomplete declaration is known; failed definition or implicit-member completion is unavailable. Older descriptions may omit this fact." },
+        "template": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "specialization_kind", "params"],
+              "properties": {
+                "id": { "$ref": "#/$defs/declarationReference" },
+                "partial": { "$ref": "#/$defs/nullableDeclarationReference" },
+                "specialization_kind": {
+                  "enum": [
+                    "undeclared",
+                    "implicit_instantiation",
+                    "explicit_specialization",
+                    "explicit_instantiation_declaration",
+                    "explicit_instantiation_definition",
+                    "partial_specialization",
+                    "unknown"
+                  ]
+                },
+                "params": { "$ref": "#/$defs/nullableTemplateParameters" }
+              }
+            }
+          ]
+        },
+        "args": { "$ref": "#/$defs/nullableTemplateArguments" },
+        "bases": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/base" } }] },
+        "member_lookup": {
+          "description": "Compiler lookup of names present in transitive bases, preserving hiding, using access and ambiguity at this receiver.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "state", "members"],
+            "properties": {
+              "name": { "type": "string" },
+              "state": { "enum": ["resolved", "ambiguous", "dependent", "missing", "failed"] },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "declaring_record", "access", "using"],
+                  "properties": {
+                    "id": { "$ref": "#/$defs/declarationReference" },
+                    "declaring_record": { "$ref": "#/$defs/declarationReference" },
+                    "access": { "$ref": "#/$defs/access" },
+                    "using": { "type": "boolean" },
+                    "direct_calls": { "$ref": "#/$defs/function/properties/adl_calls" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "base_conversions": {
+          "description": "Conversions to transitive bases. accessible tests unprivileged access independently of ambiguity; null means unqueried or dependent.",
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "ambiguous", "accessible"],
+                "properties": {
+                  "id": { "$ref": "#/$defs/declarationReference" },
+                  "ambiguous": { "type": "boolean" },
+                  "accessible": { "$ref": "#/$defs/nullableBoolean" }
+                }
+              }
+            }
+          ]
+        },
+        "facts": { "$ref": "#/$defs/facts" },
+        "layout": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["size", "align"],
+              "properties": {
+                "size": { "$ref": "#/$defs/count" },
+                "align": { "$ref": "#/$defs/count" }
+              }
+            }
+          ]
+        },
+        "fields": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/field" } }] },
+        "constructors": {
+          "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/function" } }]
+        },
+        "destructors": {
+          "description": "All prospective destructor declarations, including constrained, inaccessible, deleted and implicit candidates. Null when members are not described.",
+          "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/function" } }]
+        },
+        "methods": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/function" } }] },
+        "destructor": {
+          "description": "The compiler-selected destructor of a complete nondependent record, also present in destructors. Null when selection or members are unavailable.",
+          "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/function" }]
+        },
+        "nested": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/declarationReferences" }] },
+        "referenced_members": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/declarationReferences" }] },
+        "annotations": { "$ref": "#/$defs/nullableAnnotations" },
+        "attributes": { "$ref": "#/$defs/nullableAttributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "classTemplate": {
+      "description": "Specializations, partial specializations and the members of the pattern are present at full level only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "scopes",
+        "described",
+        "selected_by",
+        "tag",
+        "params",
+        "specializations",
+        "bases",
+        "fields",
+        "constructors",
+        "destructors",
+        "methods",
+        "destructor",
+        "nested",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "class_template" },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "qualified": { "type": "string" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "$ref": "#/$defs/level" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "tag": { "enum": ["struct", "class", "union", "__interface"] },
+        "params": { "$ref": "#/$defs/nullableTemplateParameters" },
+        "specializations": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/declarationReferences" }] },
+        "bases": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/base" } }] },
+        "fields": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/field" } }] },
+        "constructors": {
+          "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/function" } }]
+        },
+        "destructors": {
+          "description": "All prospective destructor declarations of the dependent pattern. Null when members are not described.",
+          "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/function" } }]
+        },
+        "methods": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/function" } }] },
+        "destructor": {
+          "description": "Null for a dependent class template pattern; selection is recorded on concrete specializations.",
+          "type": "null"
+        },
+        "nested": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/declarationReferences" }] },
+        "annotations": { "$ref": "#/$defs/nullableAnnotations" },
+        "attributes": { "$ref": "#/$defs/nullableAttributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "enumerator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "value", "selected_by", "annotations", "attributes", "doc", "location"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "value": { "$ref": "#/$defs/constant" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "enum": {
+      "description": "Identity-only enum references preserve the declared underlying type without completing enumerators.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "scopes",
+        "described",
+        "selected_by",
+        "access",
+        "scoped",
+        "name_hidden",
+        "fixed_underlying",
+        "complete",
+        "underlying",
+        "enumerators",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "enum" },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "qualified": { "type": "string" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "$ref": "#/$defs/level" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "access": { "$ref": "#/$defs/access" },
+        "scoped": { "type": "boolean" },
+        "name_hidden": {
+          "type": "boolean",
+          "description": "Whether a non-type declaration in the same scope shares this name, so C++ must spell the type with its tag keyword."
+        },
+        "fixed_underlying": { "type": "boolean" },
+        "conversion_range": {
+          "description": "Inclusive compiler-resolved conversion range, independent of storage and named enumerators. Null for incomplete or dependent enums; absent in older descriptions.",
+          "anyOf": [
+            { "type": "null" },
+            { "type": "object", "additionalProperties": false, "required": ["min", "max"],
+              "properties": { "min": { "type": "string", "pattern": "^-?[0-9]+$" },
+                              "max": { "type": "string", "pattern": "^-?[0-9]+$" } } }
+          ]
+        },
+        "complete": { "type": "boolean" },
+        "underlying": { "$ref": "#/$defs/nullableTypeNode" },
+        "enumerators": { "anyOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/enumerator" } }] },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "alias": {
+      "description": "typedef and alias declarations; template_params is set for alias templates.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "scopes",
+        "described",
+        "selected_by",
+        "access",
+        "using",
+        "target",
+        "template_params",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "alias" },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "qualified": { "type": "string" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "$ref": "#/$defs/level" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "access": { "$ref": "#/$defs/access" },
+        "using": { "type": "boolean" },
+        "target": { "$ref": "#/$defs/nullableTypeNode" },
+        "template_params": { "$ref": "#/$defs/nullableTemplateParameters" },
+        "annotations": { "$ref": "#/$defs/nullableAnnotations" },
+        "attributes": { "$ref": "#/$defs/nullableAttributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "scopes",
+        "described",
+        "selected_by",
+        "type",
+        "storage",
+        "constexpr",
+        "inline",
+        "thread_local",
+        "value",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "variable" },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "qualified": { "type": "string" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "$ref": "#/$defs/entryLevel" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "type": { "$ref": "#/$defs/typeNode" },
+        "storage": { "enum": ["none", "extern", "static", "private_extern", "auto", "register", "unknown"] },
+        "constexpr": { "type": "boolean" },
+        "inline": { "type": "boolean" },
+        "thread_local": { "type": "boolean" },
+        "template": { "$ref": "#/$defs/function/properties/template" },
+        "value": { "$ref": "#/$defs/nullableConstant" },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "namespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "qualified",
+        "scopes",
+        "described",
+        "selected_by",
+        "inline",
+        "annotations",
+        "attributes",
+        "doc",
+        "location"
+      ],
+      "properties": {
+        "kind": { "const": "namespace" },
+        "id": { "type": "string" },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "qualified": { "type": "string" },
+        "scopes": { "$ref": "#/$defs/scopes" },
+        "described": { "const": "full" },
+        "selected_by": { "$ref": "#/$defs/stringList" },
+        "inline": { "type": "boolean" },
+        "annotations": { "$ref": "#/$defs/annotations" },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "location": { "$ref": "#/$defs/nullableLocation" }
+      }
+    },
+    "declaration": {
+      "oneOf": [
+        { "$ref": "#/$defs/record" },
+        { "$ref": "#/$defs/classTemplate" },
+        { "$ref": "#/$defs/enum" },
+        { "$ref": "#/$defs/alias" },
+        { "$ref": "#/$defs/function" },
+        { "$ref": "#/$defs/variable" },
+        { "$ref": "#/$defs/namespace" }
+      ]
+    }
+  }
+}

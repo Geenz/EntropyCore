@@ -1,0 +1,12 @@
+{
+  "name": "swig",
+  "version": "4.5.1",
+  "description": "SWIG host executable and standard library for binding generation",
+  "homepage": "https://www.swig.org/",
+  "license": "GPL-3.0-or-later",
+  "supports": "native & !uwp",
+  "dependencies": [
+    { "name": "pcre2", "platform": "!windows" },
+    { "name": "vcpkg-make", "host": true, "platform": "!windows" }
+  ]
+}

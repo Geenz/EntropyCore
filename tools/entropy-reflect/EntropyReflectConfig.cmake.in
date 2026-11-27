@@ -1,0 +1,57 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+set(_entropy_reflect_package_prefix "${PACKAGE_PREFIX_DIR}")
+set(_entropy_reflect_wants_library FALSE)
+if(NOT EntropyReflect_FIND_COMPONENTS OR "Library" IN_LIST EntropyReflect_FIND_COMPONENTS)
+    set(_entropy_reflect_wants_library TRUE)
+endif()
+# Completing a Tool-only acquisition must use the same package. An already
+# complete provider, including a source provider, retains all of its resources.
+foreach(_target IN ITEMS EntropyCore::Reflect EntropyCore::ReflectTool)
+    if(TARGET ${_target})
+        get_target_property(_provider ${_target} _ENTROPY_REFLECT_PROVIDER)
+        if(((_entropy_reflect_wants_library AND NOT TARGET EntropyCore::Reflect) OR
+            NOT TARGET EntropyCore::ReflectTool) AND
+            NOT _provider STREQUAL CMAKE_CURRENT_LIST_DIR)
+            message(FATAL_ERROR "EntropyReflect: cannot complete the existing provider with targets from '${CMAKE_CURRENT_LIST_DIR}'")
+        endif()
+    endif()
+endforeach()
+# CLI-only consumers need the host executable and resources, not its compiler
+# development dependencies. Default discovery exposes the unified library too.
+if(_entropy_reflect_wants_library)
+    if(NOT TARGET EntropyCore::Reflect)
+        find_dependency(nlohmann_json CONFIG GLOBAL)
+        find_dependency(inja CONFIG GLOBAL)
+        find_dependency(Clang CONFIG GLOBAL)
+        include("${CMAKE_CURRENT_LIST_DIR}/EntropyReflectTargets.cmake")
+        set_property(TARGET EntropyCore::Reflect PROPERTY IMPORTED_GLOBAL TRUE)
+        set_property(TARGET EntropyCore::Reflect PROPERTY _ENTROPY_REFLECT_PROVIDER "${CMAKE_CURRENT_LIST_DIR}")
+    endif()
+    set(EntropyReflect_Library_FOUND TRUE)
+endif()
+set(PACKAGE_PREFIX_DIR "${_entropy_reflect_package_prefix}")
+unset(_entropy_reflect_package_prefix)
+set(EntropyReflect_Tool_FOUND TRUE)
+
+if(NOT TARGET EntropyCore::ReflectTool)
+    set_and_check(EntropyReflect_MODULE_DIR "@PACKAGE__entropy_reflect_install_modules@")
+    set_and_check(EntropyReflect_RESOURCE_DIR "@PACKAGE__entropy_reflect_install_resources@")
+    include("${CMAKE_CURRENT_LIST_DIR}/EntropyReflectToolTargets.cmake")
+    set_property(TARGET EntropyCore::ReflectTool PROPERTY IMPORTED_GLOBAL TRUE)
+    set_target_properties(EntropyCore::ReflectTool PROPERTIES
+        _ENTROPY_REFLECT_PROVIDER "${CMAKE_CURRENT_LIST_DIR}"
+        ENTROPY_REFLECT_MODULE_DIR "${EntropyReflect_MODULE_DIR}"
+        ENTROPY_REFLECT_RESOURCE_DIR "${EntropyReflect_RESOURCE_DIR}"
+        ENTROPY_REFLECT_DEFAULT_TRIPLE "@LLVM_TARGET_TRIPLE@")
+else()
+    get_target_property(EntropyReflect_MODULE_DIR EntropyCore::ReflectTool ENTROPY_REFLECT_MODULE_DIR)
+    get_target_property(EntropyReflect_RESOURCE_DIR EntropyCore::ReflectTool ENTROPY_REFLECT_RESOURCE_DIR)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/EntropyReflect.cmake")
+check_required_components(EntropyReflect)
+unset(_target)
+unset(_provider)
+unset(_entropy_reflect_wants_library)

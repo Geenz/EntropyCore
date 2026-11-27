@@ -20,13 +20,17 @@ namespace Logging
 {
 
 void ConsoleSink::write(const LogEntry& entry) {
-    if (!shouldLog(entry.level)) return;
+    if (!wasAccepted(entry) && !shouldLog(entry.level)) {
+        return;
+    }
 
     std::lock_guard<std::mutex> lock(_mutex);
 
-    // Error and Fatal go to stderr, others to stdout
-    auto& stream = (entry.level >= LogLevel::Error) ? std::cerr : std::cout;
-    formatAndWrite(stream, entry);
+    if (entry.level >= LogLevel::Error) {
+        formatAndWrite(std::cerr, entry);
+    } else {
+        formatAndWrite(std::cout, entry);
+    }
 }
 
 void ConsoleSink::flush() {
@@ -36,15 +40,17 @@ void ConsoleSink::flush() {
 }
 
 bool ConsoleSink::shouldLog(LogLevel level) const {
-    return level >= _minLevel;
+    return level >= _minLevel.load(std::memory_order_relaxed);
 }
 
 void ConsoleSink::setMinLevel(LogLevel level) {
-    _minLevel = level;
+    _minLevel.store(level, std::memory_order_relaxed);
 }
 
 const char* ConsoleSink::getColorForLevel(LogLevel level) const {
-    if (!_useColor) return "";
+    if (!_useColor.load(std::memory_order_relaxed)) {
+        return "";
+    }
 
     switch (level) {
         case LogLevel::Trace:
@@ -83,13 +89,20 @@ void ConsoleSink::formatAndWrite(std::ostream& stream, const LogEntry& entry) {
     stream << "." << std::setfill('0') << std::setw(3) << ms.count() << "] ";
 
     // Level with color
-    if (_useColor) stream << getColorForLevel(entry.level);
+    const char* color = getColorForLevel(entry.level);
+    if (*color != '\0') {
+        stream << color;
+    }
+
     stream << "[" << logLevelToString(entry.level) << "]";
-    if (_useColor) stream << RESET;
+    if (*color != '\0') {
+        stream << RESET;
+    }
+
     stream << " ";
 
     // Thread ID (optional)
-    if (_showThreadId) {
+    if (_showThreadId.load(std::memory_order_relaxed)) {
         std::ostringstream threadStr;
         threadStr << entry.threadId;
         auto threadIdStr = threadStr.str();
@@ -110,7 +123,7 @@ void ConsoleSink::formatAndWrite(std::ostream& stream, const LogEntry& entry) {
     stream << entry.message;
 
     // Source location (optional)
-    if (_showLocation && entry.location.line() != 0) {
+    if (_showLocation.load(std::memory_order_relaxed) && entry.location.line() != 0) {
         stream << " (" << entry.location.file_name() << ":" << entry.location.line() << ")";
     }
 

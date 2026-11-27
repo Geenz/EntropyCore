@@ -11,6 +11,120 @@ permissions:
   contents: read
 
 jobs:
+  generated-bindings:
+    name: Fresh native bindings (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-latest]
+    env:
+      # The reflect feature builds host LLVM/Clang. Bound its memory use on hosted runners.
+      VCPKG_MAX_CONCURRENCY: 2
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux compiler
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gcc-14 g++-14 cmake
+
+      - name: Install macOS build tools
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Python
+        id: schema-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install description schema test dependency
+        shell: bash
+        run: '"${{ steps.schema-python.outputs.python-path }}" -I -B -m pip install -r Tests/Reflect/requirements.txt'
+
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: 'c59b04f668d20c7dd83f478835e8266a3cc51270'
+
+      - name: Configure Windows generation and native consumers
+        if: runner.os == 'Windows'
+        run: >
+          cmake -S . -B build-bindings -G "Visual Studio 17 2022" -A x64
+          -DENTROPY_ENABLE_TESTS=ON -DENTROPY_BUILD_EXAMPLES=ON
+          -DENTROPY_ENABLE_REFLECT=ON -DENTROPY_BUILD_C_API_SHARED=ON
+          -DVCPKG_MANIFEST_FEATURES=reflect
+          -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake
+
+      - name: Configure Linux generation and native consumers
+        if: runner.os == 'Linux'
+        run: >
+          cmake -S . -B build-bindings -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14
+          -DENTROPY_ENABLE_TESTS=ON -DENTROPY_BUILD_EXAMPLES=ON
+          -DENTROPY_ENABLE_REFLECT=ON -DENTROPY_BUILD_C_API_SHARED=ON
+          -DVCPKG_MANIFEST_FEATURES=reflect
+          -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake
+
+      - name: Configure macOS generation and native consumers
+        if: runner.os == 'macOS'
+        run: >
+          cmake -S . -B build-bindings -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DENTROPY_ENABLE_TESTS=ON -DENTROPY_BUILD_EXAMPLES=ON
+          -DENTROPY_ENABLE_REFLECT=ON -DENTROPY_BUILD_C_API_SHARED=ON
+          -DVCPKG_MANIFEST_FEATURES=reflect
+          -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake
+
+      # Naming this target makes a missing host tool a failure, rather than silently testing baselines.
+      - name: Build host generator
+        run: cmake --build build-bindings --config Release --target entropy-reflect
+
+      - name: Build fresh bindings and native fixtures
+        run: cmake --build build-bindings --config Release
+
+      - name: Verify the canonical generated bindings
+        if: runner.os == 'Windows'
+        run: cmake --build build-bindings --config Release --target entropy_core_generated_check
+
+      - name: Run reflection and integration tests (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -version "[17.0,18.0)" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          if not defined VCINSTALLDIR exit /b 1
+          ctest --test-dir build-bindings -C Release --output-on-failure --timeout 180 --no-tests=error -R "^(EntropyReflect\.|RulesDocumentTest\.|Reflect[A-Za-z]+\.|EntropyCore\.CSharpExample)"
+
+      - name: Run reflection and integration tests (Linux)
+        if: runner.os == 'Linux'
+        run: >
+          ctest --test-dir build-bindings -C Release --output-on-failure --timeout 180 --no-tests=error
+          -R "^(EntropyReflect\.|RulesDocumentTest\.|Reflect[A-Za-z]+\.|EntropyCore\.CSharpExample)"
+
+      - name: Run reflection and integration tests (macOS)
+        if: runner.os == 'macOS'
+        run: >
+          ctest --test-dir build-bindings -C Release --output-on-failure --timeout 180 --no-tests=error
+          -R "^(EntropyReflect\.|RulesDocumentTest\.|Reflect[A-Za-z]+\.|EntropyCore\.CSharpExample)"
+
+      - name: Upload generation test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-bindings-${{ matrix.os }}
+          path: |
+            build-bindings/Testing/Temporary/LastTest.log
+            build-bindings/Testing/Temporary/LastTestsFailed.log
+
   build-and-test-windows:
     name: Build and test (Windows, MSVC)
     runs-on: windows-latest

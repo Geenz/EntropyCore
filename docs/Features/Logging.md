@@ -8,11 +8,12 @@ EntropyCore features a comprehensive, thread-safe logging system built on C++20 
 
 ## Key Concepts
 
-*  ### `ConsoleSink`
-Writes to `stdout`/`stderr`. Default for development.
+### Console and file output
 
-### `FileSink`
-Writes to rotated log files. Essential for post-crash analysis in production apps.g., "Database", "Network").
+Each logger delivers accepted `ConsoleSink` and `FileSink` records on one worker, in the same order for both sinks. The timestamp, thread ID, and source location identify the caller. A slow file or terminal can accumulate queued records while callers continue. Ordinary `ILogSink` callbacks run on the caller's thread.
+
+`Logger::flush()` waits for prior output and flushes the attached sinks. Use it before reading a live log or when a diagnostic must reach disk before continuing. An error requests a flush on the worker. A fatal record waits for output before returning. Local logger destruction and orderly process exit drain pending output.
+
 *   **Log Levels**: Severity filtering (Trace, Debug, Info, Warning, Error, Fatal).
 *   **Source Location**: Automatic capture of file/line info.
 

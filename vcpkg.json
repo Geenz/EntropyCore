@@ -1,9 +1,10 @@
 {
   "$schema" : "https://raw.githubusercontent.com/Microsoft/vcpkg/master/scripts/vcpkg.schema.json",
   "name" : "entropycore",
-  "version" : "1.0.0",
+  "version" : "2.0.0",
   "description" : "Core utilities and concurrency primitives for Entropy Engine",
   "supports" : "!uwp",
+  "default-features": [ "reflect" ],
   "dependencies" : [ {
     "name" : "boost-type-index",
     "version>=" : "1.88.0"
@@ -22,6 +23,24 @@
     "tests": {
       "description": "Enable testing with GoogleTest",
       "dependencies": ["gtest"]
+    },
+    "reflect": {
+      "description": "Build the reflection tool and generate SWIG language bindings",
+      "dependencies": [ {
+        "name" : "swig",
+        "host" : true
+      }, {
+        "name" : "llvm",
+        "host" : true,
+        "default-features" : false,
+        "features" : [ "clang", "default-targets" ]
+      }, {
+        "name" : "inja",
+        "host" : true
+      }, {
+        "name" : "nlohmann-json",
+        "host" : true
+      } ]
     }
   }
 }

@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <fstream>
 #include <mutex>
 #include <string>
@@ -65,9 +66,13 @@ private:
     mutable std::mutex _mutex;
     std::ofstream _file;
     std::string _path;
-    LogLevel _minLevel = LogLevel::Trace;
-    bool _showThreadId = true;
-    bool _showLocation = true;
+    std::atomic<LogLevel> _minLevel{LogLevel::Trace};
+    std::atomic<bool> _showThreadId{true};
+    std::atomic<bool> _showLocation{true};
+
+    bool writesOnOutputThread() const override {
+        return true;
+    }
 
 public:
     /**
@@ -115,7 +120,7 @@ public:
      * @param show true to include thread IDs, false to hide them
      */
     void setShowThreadId(bool show) {
-        _showThreadId = show;
+        _showThreadId.store(show, std::memory_order_relaxed);
     }
 
     /**
@@ -127,7 +132,7 @@ public:
      * @param show true to include file:line info, false to hide it
      */
     void setShowLocation(bool show) {
-        _showLocation = show;
+        _showLocation.store(show, std::memory_order_relaxed);
     }
 
 private:

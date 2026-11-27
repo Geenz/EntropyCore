@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "../TypeSystem/Annotations.h"
 #include "CoreCommon.h"
 #include "EntropyObject.h"
 #include "TypeSystem/TypeID.h"
@@ -51,7 +52,7 @@ enum class ServiceState
  * happen in load()/start(). All lifecycle methods are expected to be called on the
  * main thread by the orchestrator.
  */
-class EntropyService : public virtual EntropyObject
+class ENTROPY_CLASS() EntropyService : public virtual EntropyObject
 {
 public:
     ~EntropyService() override = default;

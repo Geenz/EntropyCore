@@ -1,0 +1,92 @@
+{
+  "format_version": 1,
+  "name": "fixture",
+  "records": [
+    {
+      "qualified": "fixture::Widget",
+      "declaration": "record:fixture::Widget",
+      "id": "f95c14ba745a7fba",
+      "fields": [
+        {
+          "name": "first",
+          "type": "int",
+          "canonical_type": "int"
+        },
+        {
+          "name": "second",
+          "type": "float",
+          "canonical_type": "float"
+        },
+        {
+          "name": "tag",
+          "type": "::fixture::Tag< ::fixture::Mode::On>",
+          "canonical_type": "::fixture::Tag<1>"
+        }
+      ],
+      "virtuals": []
+    },
+    {
+      "qualified": "fixture::Gadget",
+      "declaration": "record:fixture::Gadget",
+      "id": "c74e85110533cbb2",
+      "fields": [],
+      "virtuals": [
+        {
+          "signature_key": "start()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "stop()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        },
+        {
+          "signature_key": "~Gadget()",
+          "return": "void",
+          "canonical_return": "void",
+          "canonical_parameters": []
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "qualified": "fixture::Widget::Widget",
+      "declaration": "constructor:fixture::Widget::Widget",
+      "signature_key": "Widget()",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": []
+    },
+    {
+      "qualified": "fixture::Widget::apply",
+      "declaration": "method:fixture::Widget::apply",
+      "signature_key": "apply(Mode)",
+      "return": "void",
+      "canonical_return": "void",
+      "canonical_parameters": [
+        "::fixture::Mode"
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "qualified": "fixture::Mode",
+      "declaration": "enum:fixture::Mode",
+      "canonical_underlying": "uint8_t",
+      "enumerators": [
+        {
+          "name": "Off",
+          "value": "0"
+        },
+        {
+          "name": "On",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

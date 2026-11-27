@@ -36,6 +36,7 @@
 #include <vector>
 
 #include "../Core/EntropyObject.h"
+#include "../TypeSystem/Annotations.h"
 #include "SignalTree.h"
 #include "WorkContractHandle.h"
 #include "WorkGraphTypes.h"
@@ -115,7 +116,7 @@ class IConcurrencyProvider;
  * service.stop();
  * @endcode
  */
-class WorkContractGroup : public EntropyEngine::Core::EntropyObject
+class ENTROPY_CLASS() WorkContractGroup : public EntropyEngine::Core::EntropyObject
 {
 public:
     const char* className() const noexcept override {
@@ -217,6 +218,7 @@ public:
      * WorkContractGroup backgroundTasks(512);
      * @endcode
      */
+    ENTROPY_FUNCTION()
     explicit WorkContractGroup(size_t capacity, std::string name = "WorkContractGroup", size_t maxPinnedThreads = 0);
 
     /**
@@ -299,6 +301,7 @@ public:
      * h.schedule();
      * @endcode
      */
+    ENTROPY_FUNCTION(lifetime, "return", "this")
     WorkContractHandle createContract(std::function<void()> work,
                                       ExecutionType executionType = ExecutionType::AnyThread,
                                       uint32_t pinnedLane = 0);
@@ -306,6 +309,7 @@ public:
     /**
      * @brief Number of pinned lanes this group was constructed with
      */
+    ENTROPY_FUNCTION()
     size_t maxPinnedLanes() const noexcept {
         return _pinnedLanes.size();
     }
@@ -336,6 +340,7 @@ public:
      * @param maxContracts Maximum number to execute
      * @return Number of contracts executed
      */
+    ENTROPY_FUNCTION()
     size_t executePinnedWork(size_t lane, size_t maxContracts = std::numeric_limits<size_t>::max());
 
     /**
@@ -344,6 +349,7 @@ public:
      * Lock-free single atomic read; safe to poll from the lane's owner or the
      * WorkService worker loop.
      */
+    ENTROPY_FUNCTION()
     bool hasPinnedWork(size_t lane) const noexcept;
 
     /**
@@ -370,6 +376,7 @@ public:
      * std::cout << "All work finished!\n";
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void wait();
 
     /**
@@ -382,6 +389,7 @@ public:
      * critical windows.
      * Thread-safe.
      */
+    ENTROPY_FUNCTION()
     void stop();
 
     /**
@@ -392,6 +400,7 @@ public:
      *
      * Thread-safe.
      */
+    ENTROPY_FUNCTION()
     void resume();
 
     /**
@@ -399,6 +408,7 @@ public:
      *
      * @return true if there are unbalanced stop() calls
      */
+    ENTROPY_FUNCTION()
     bool isStopping() const noexcept {
         return _stopDepth.load(std::memory_order_seq_cst) > 0;
     }
@@ -423,6 +433,7 @@ public:
      * // All background tasks are now complete
      * @endcode
      */
+    ENTROPY_FUNCTION()
     void executeAllBackgroundWork();
 
     /**
@@ -430,6 +441,7 @@ public:
      *
      * @return Maximum number of contracts this group can handle
      */
+    ENTROPY_FUNCTION()
     size_t capacity() const noexcept {
         return _capacity;
     }
@@ -444,6 +456,7 @@ public:
      *           << group.capacity() << " available slots\n";
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t activeCount() const noexcept {
         return _activeCount.load(std::memory_order_acquire);
     }
@@ -459,6 +472,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t scheduledCount() const noexcept {
         return _scheduledCount.load(std::memory_order_acquire);
     }
@@ -468,6 +482,7 @@ public:
      *
      * @return Number of main thread contracts waiting for execution
      */
+    ENTROPY_FUNCTION()
     size_t mainThreadScheduledCount() const noexcept {
         return _mainThreadScheduledCount.load(std::memory_order_acquire);
     }
@@ -488,6 +503,7 @@ public:
      *
      * @return true if a main thread contract is scheduled and due
      */
+    ENTROPY_FUNCTION()
     bool hasMainThreadWork() const noexcept;
 
     /**
@@ -519,6 +535,7 @@ public:
      * @brief Gets the count of scheduled contracts with a due time
      * @return Number of contracts scheduled with scheduleAt() and not yet claimed, unscheduled or released
      */
+    ENTROPY_FUNCTION()
     size_t timedCount() const noexcept { return _timedCount.load(std::memory_order_acquire); }
 
     /**
@@ -606,6 +623,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t executeAllMainThreadWork();
 
     /**
@@ -627,6 +645,7 @@ public:
      * }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     size_t executeMainThreadWork(size_t maxContracts);
 
     /**
@@ -686,6 +705,7 @@ public:
      *
      * @return The number of currently executing contracts
      */
+    ENTROPY_FUNCTION()
     size_t executingCount() const noexcept;
 
     /**

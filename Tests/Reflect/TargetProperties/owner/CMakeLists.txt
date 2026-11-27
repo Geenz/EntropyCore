@@ -1,0 +1,15 @@
+add_library(StandardRequirement INTERFACE)
+target_compile_features(StandardRequirement INTERFACE cxx_std_23)
+target_compile_definitions(StandardRequirement INTERFACE
+    "$<$<COMPILE_LANGUAGE:CXX>:REFLECT_CXX_CONTEXT>")
+add_library(Owner STATIC Owner.cpp Language.c)
+set_source_files_properties(Language.c PROPERTIES COMPILE_DEFINITIONS REFLECT_C_CONTEXT)
+target_sources(Owner PUBLIC FILE_SET HEADERS BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}" FILES Api.h)
+target_sources(Owner PUBLIC FILE_SET HEADERS FILES "$<$<CONFIG:Release>:${CMAKE_CURRENT_SOURCE_DIR}/ReleaseOnly.h>")
+target_compile_features(Owner PUBLIC cxx_std_20)
+target_link_libraries(Owner PRIVATE "$<BUILD_INTERFACE:StandardRequirement>")
+set_target_properties(Owner PROPERTIES ENTROPY_REFLECT ON FIXTURE_SCHEMA ON
+    FIXTURE_SCHEMA_PROFILE schema.jsonc)
+entropy_reflect_install_artifacts(TARGET Owner)
+install(TARGETS Owner EXPORT OwnerTargets FILE_SET HEADERS DESTINATION include)
+install(FILES Detail.h DESTINATION include)

@@ -1,0 +1,14 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Boost CONFIG COMPONENTS
+    algorithm container filesystem json lexical_cast numeric_conversion optional regex variant)
+find_dependency(expected-lite CONFIG)
+find_dependency(optional-lite CONFIG)
+find_dependency(string-view-lite CONFIG)
+find_dependency(variant-lite CONFIG)
+find_dependency(fmt CONFIG)
+find_dependency(nlohmann_json CONFIG)
+find_dependency(RapidJSON CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/jinja2cpp-cfg.cmake")

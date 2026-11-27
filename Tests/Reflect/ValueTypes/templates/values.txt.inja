@@ -1,0 +1,9 @@
+{% for type in types %}
+type {{ type.qualified }}
+{% endfor %}
+{% for type in value_types %}
+value {{ type.cpp }} {{ type.lower_name }} {{ length(type.fields) }}
+{% for field in type.fields %}
+field {{ type.name }}.{{ field.name }}
+{% endfor %}
+{% endfor %}

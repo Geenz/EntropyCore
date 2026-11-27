@@ -33,6 +33,8 @@
 #include <string>
 #include <string_view>
 
+#include "../TypeSystem/Annotations.h"
+
 namespace EntropyEngine::Core
 {
 
@@ -54,7 +56,6 @@ struct EntropyObjectMemoryHooks
 // Forward declarations
 namespace TypeSystem
 {
-class TypeInfo;
 template <class OwnerType>
 class GenericHandle;  // fwd decl for helpers (optional)
 template <class T, class OwnerType>
@@ -75,7 +76,8 @@ struct WeakControlBlock;  // fwd decl
 class EntropyObject
 {
 protected:
-    mutable std::atomic<uint32_t> _refCount{1};  ///< Thread-safe retain/release counter
+    /// Inline strong count, or the WeakControlBlock pointer (top bit set) once a WeakRef exists
+    mutable std::atomic<uintptr_t> _refCount{1};
 
     /**
      * @brief Optional handle identity stamped by an owner/registry
@@ -95,8 +97,6 @@ protected:
             return (static_cast<uint64_t>(index) << 32) | generation;
         }
     } _handle{};
-
-    mutable std::atomic<WeakControlBlock*> _weakBlock{nullptr};  ///< Lazily allocated control block for weak refs
 
     // Internal setters used by owners/registries to stamp identity
     void _setHandleIdentity(void* owner, uint32_t index, uint32_t generation) noexcept {
@@ -118,12 +118,13 @@ public:
     EntropyObject& operator=(const EntropyObject&) = delete;
     EntropyObject& operator=(EntropyObject&&) = delete;
 
-    virtual ~EntropyObject() noexcept = default;
+    virtual ~EntropyObject() noexcept;
 
     /**
      * @brief Increments the reference count
      * @note Thread-safe; may be called from any thread.
      */
+    ENTROPY_FUNCTION(Retain)
     void retain() const noexcept;
     /**
      * @brief Attempts to retain only if the object is still alive
@@ -148,6 +149,7 @@ public:
      * @brief Decrements the reference count and deletes when it reaches zero
      * @note Thread-safe; may delete the object on the calling thread when count hits zero.
      */
+    ENTROPY_FUNCTION(Release)
     void release() const noexcept;
 
     /**
@@ -161,14 +163,17 @@ public:
         return _handle.isSet();
     }
     /** @return Owner pointer that stamped this object, or null if none */
+    ENTROPY_FUNCTION()
     const void* handleOwner() const noexcept {
         return _handle.owner;
     }
     /** @return Index value stamped by the owner (undefined if !hasHandle()) */
+    ENTROPY_FUNCTION()
     uint32_t handleIndex() const noexcept {
         return _handle.index;
     }
     /** @return Generation value stamped by the owner (undefined if !hasHandle()) */
+    ENTROPY_FUNCTION()
     uint32_t handleGeneration() const noexcept {
         return _handle.generation;
     }
@@ -202,11 +207,6 @@ public:
     /** @brief Long-form description; defaults to toString() */
     virtual std::string description() const;
 
-    /** @brief Optional richer type information; may be null */
-    virtual const TypeSystem::TypeInfo* typeInfo() const {
-        return nullptr;
-    }
-
     /// Returns estimated total memory footprint including GPU/external allocations.
     /// Override in classes that manage significant non-C++ memory.
     /// Returns 0 by default (hooks use sizeof(T) as fallback).
@@ -234,6 +234,7 @@ public:
  */
 struct HandleAccess
 {
+    ENTROPY_FUNCTION()
     static void set(EntropyObject& o, void* owner, uint32_t index, uint32_t generation) noexcept {
         o._setHandleIdentity(owner, index, generation);
     }

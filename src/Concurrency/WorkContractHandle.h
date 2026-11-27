@@ -23,6 +23,7 @@
 #include <cstdint>
 
 #include "../Core/EntropyObject.h"
+#include "../TypeSystem/Annotations.h"
 
 namespace EntropyEngine
 {
@@ -91,7 +92,7 @@ enum class ScheduleResult
  * if (h.valid()) { // still schedulable }
  * @endcode
  */
-class WorkContractHandle : public EntropyEngine::Core::EntropyObject
+class ENTROPY_CLASS() WorkContractHandle : public EntropyEngine::Core::EntropyObject
 {
 private:
     friend class WorkContractGroup;
@@ -158,6 +159,7 @@ public:
      * if (h.schedule() == ScheduleResult::Scheduled) { // scheduled }
      * @endcode
      */
+    ENTROPY_FUNCTION()
     ScheduleResult schedule();
 
     /**
@@ -185,6 +187,7 @@ public:
      * @param delay Minimum time before the contract may run
      * @return As schedule()
      */
+    ENTROPY_FUNCTION()
     ScheduleResult scheduleAfter(std::chrono::steady_clock::duration delay);
 
     /**
@@ -193,12 +196,14 @@ public:
      * Succeeds only when in Scheduled state; cannot cancel while Executing.
      * @return NotScheduled on success, Executing if too late, or Invalid
      */
+    ENTROPY_FUNCTION()
     ScheduleResult unschedule();
 
     /**
      * @brief Checks whether this handle still refers to a live slot
      * @return true if owner, index, and generation match a live slot
      */
+    ENTROPY_FUNCTION()
     bool valid() const;
 
     /**
@@ -206,18 +211,21 @@ public:
      *
      * Clears scheduling state and returns the slot to the free list. After this, valid() is false.
      */
+    ENTROPY_FUNCTION()
     void release();
 
     /**
      * @brief Reports whether the contract is currently Scheduled
      * @return true if scheduled and waiting for execution, including while a worker peeks it
      */
+    ENTROPY_FUNCTION()
     bool isScheduled() const;
 
     /**
      * @brief Reports whether the contract is currently Executing
      * @return true if actively running
      */
+    ENTROPY_FUNCTION()
     bool isExecuting() const;
 
     const char* className() const noexcept override {

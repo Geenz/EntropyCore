@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <iostream>
 #include <mutex>
 
@@ -50,10 +51,14 @@ class ConsoleSink : public ILogSink
 {
 private:
     mutable std::mutex _mutex;
-    LogLevel _minLevel = LogLevel::Trace;
-    bool _useColor = true;
-    bool _showThreadId = true;
-    bool _showLocation = false;
+    std::atomic<LogLevel> _minLevel{LogLevel::Trace};
+    std::atomic<bool> _useColor{true};
+    std::atomic<bool> _showThreadId{true};
+    std::atomic<bool> _showLocation{false};
+
+    bool writesOnOutputThread() const override {
+        return true;
+    }
 
     /// ANSI color codes for different log levels
     static constexpr const char* RESET = "\033[0m";
@@ -81,7 +86,7 @@ public:
      * @param useColor true to enable colors, false for plain text
      */
     void setUseColor(bool useColor) {
-        _useColor = useColor;
+        _useColor.store(useColor, std::memory_order_relaxed);
     }
 
     /**
@@ -92,7 +97,7 @@ public:
      * @param show true to include thread IDs, false to hide them
      */
     void setShowThreadId(bool show) {
-        _showThreadId = show;
+        _showThreadId.store(show, std::memory_order_relaxed);
     }
 
     /**
@@ -103,7 +108,7 @@ public:
      * @param show true to include file:line info, false to hide it
      */
     void setShowLocation(bool show) {
-        _showLocation = show;
+        _showLocation.store(show, std::memory_order_relaxed);
     }
 
 protected:

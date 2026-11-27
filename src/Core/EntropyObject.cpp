@@ -7,6 +7,7 @@
 #include <format>
 #include <functional>
 
+#include "../CoreCommon.h"
 #include "../Logging/Logger.h"
 #include "../TypeSystem/TypeID.h"
 #include "WeakControlBlock.h"
@@ -14,58 +15,139 @@
 namespace EntropyEngine::Core
 {
 
+static_assert(alignof(WeakControlBlock) >= 2, "the count word encoding drops the block pointer's lowest bit");
+
+/// Top bit of the count word: set when the word holds the encoded WeakControlBlock pointer instead of the count.
+static constexpr uintptr_t S_WEAK_BLOCK_FLAG = static_cast<uintptr_t>(1) << (sizeof(uintptr_t) * 8 - 1);
+
+/// True when the count word holds an encoded WeakControlBlock pointer (C++/WinRT is_weak_ref).
+static constexpr bool isWeakBlockWord(uintptr_t word) noexcept {
+    return (word & S_WEAK_BLOCK_FLAG) != 0;
+}
+
+/// Encodes a WeakControlBlock pointer into the count word (C++/WinRT encode_weak_ref).
+static uintptr_t encodeWeakBlock(const WeakControlBlock* block) noexcept {
+    return (reinterpret_cast<uintptr_t>(block) >> 1) | S_WEAK_BLOCK_FLAG;
+}
+
+/// Decodes the WeakControlBlock pointer from a count word that holds one (C++/WinRT decode_weak_ref).
+static WeakControlBlock* decodeWeakBlock(uintptr_t word) noexcept {
+    return reinterpret_cast<WeakControlBlock*>(word << 1);
+}
+
+EntropyObject::~EntropyObject() noexcept {
+    uintptr_t word = _refCount.load(std::memory_order_acquire);
+
+    if (!isWeakBlockWord(word)) {
+        return;
+    }
+
+    // Destroyed without release() reaching 0 (stack, member, unique_ptr, static): detach the block here
+    WeakControlBlock* block = decodeWeakBlock(word);
+    block->strong.store(0, std::memory_order_release);
+    block->object.store(nullptr, std::memory_order_release);
+    _refCount.store(0, std::memory_order_release);
+    block->release();
+}
+
 void EntropyObject::retain() const noexcept {
-    _refCount.fetch_add(1, std::memory_order_acq_rel);
+    [[maybe_unused]] uint32_t previousCount = 0;
+    uintptr_t word = _refCount.load(std::memory_order_acquire);
+
+    for (;;) {
+        if (isWeakBlockWord(word)) {
+            previousCount = decodeWeakBlock(word)->retainStrong();
+            break;
+        }
+
+        if (_refCount.compare_exchange_weak(word, word + 1, std::memory_order_acquire, std::memory_order_acquire)) {
+            previousCount = static_cast<uint32_t>(word);
+            break;
+        }
+    }
+
+    ENTROPY_DEBUG_BLOCK(
+        if (previousCount == 0) {
+            ENTROPY_LOG_ERROR_CAT("RefCount", std::format("retain() on EntropyObject @ {} found a count of 0",
+                                                          static_cast<const void*>(this)));
+            ENTROPY_ASSERT(previousCount != 0, "retain() on an object whose count already reached 0");
+        });
 }
 
 void EntropyObject::release() const noexcept {
-    uint32_t oldCount = _refCount.fetch_sub(1, std::memory_order_acq_rel);
+    WeakControlBlock* block = nullptr;
+    uint32_t previousCount = 0;
+    uintptr_t word = _refCount.load(std::memory_order_acquire);
 
-#ifdef ENTROPY_DEBUG
-    uint32_t newCount = oldCount - 1;
-    ENTROPY_LOG_TRACE_CAT("RefCount", std::format("Release {} @ {} -> refcount={}", className(),
-                                                  static_cast<const void*>(this), newCount));
-#endif
-
-    if (oldCount == 1) {
-        // If we have a weak block, we must safely detach from it
-        if (WeakControlBlock* block = _weakBlock.load(std::memory_order_acquire)) {
-            {
-                std::lock_guard<std::mutex> lock(block->mutex);
-                block->object = nullptr;
-            }
-            // Release outside the lock scope: release() may `delete this` on the
-            // block, and destroying a locked mutex (then unlocking freed memory
-            // via the guard) is undefined behavior.
-            block->release();
+    for (;;) {
+        if (isWeakBlockWord(word)) {
+            block = decodeWeakBlock(word);
+            previousCount = block->releaseStrong();
+            break;
         }
 
-#ifdef ENTROPY_DEBUG
-        const char* name = className();
-        ENTROPY_LOG_TRACE_CAT("RefCount", std::format("Delete {} @ {}", name, static_cast<const void*>(this)));
-#endif
-        if (EntropyObjectMemoryHooks::onFree) {
-            EntropyObjectMemoryHooks::onFree(const_cast<void*>(static_cast<const void*>(this)), className());
+        if (word == 0) {
+            break;
         }
-        std::atomic_thread_fence(std::memory_order_acquire);
-        delete this;
+
+        if (_refCount.compare_exchange_weak(word, word - 1, std::memory_order_acq_rel, std::memory_order_acquire)) {
+            previousCount = static_cast<uint32_t>(word);
+            break;
+        }
     }
+
+    if (previousCount == 0) {
+        ENTROPY_DEBUG_BLOCK(
+            ENTROPY_LOG_ERROR_CAT("RefCount",
+                                  std::format("release() on EntropyObject @ {} found a count of 0; not applied",
+                                              static_cast<const void*>(this)));
+            ENTROPY_ASSERT(previousCount != 0, "release() on an object whose count already reached 0"););
+        return;
+    }
+
+    if (previousCount != 1) {
+        return;
+    }
+
+    if (block != nullptr) {
+        block->object.store(nullptr, std::memory_order_release);
+        _refCount.store(0, std::memory_order_release);
+        block->release();
+    }
+
+    if (EntropyObjectMemoryHooks::onFree) {
+        EntropyObjectMemoryHooks::onFree(const_cast<void*>(static_cast<const void*>(this)), className());
+    }
+
+    delete this;
 }
 
 uint32_t EntropyObject::refCount() const noexcept {
-    // Use acquire to ensure we observe the latest completed updates after thread joins
-    return _refCount.load(std::memory_order_acquire);
+    uintptr_t word = _refCount.load(std::memory_order_acquire);
+
+    if (isWeakBlockWord(word)) {
+        return decodeWeakBlock(word)->strong.load(std::memory_order_acquire);
+    }
+
+    return static_cast<uint32_t>(word);
 }
 
 bool EntropyObject::tryRetain() const noexcept {
-    uint32_t count = _refCount.load(std::memory_order_acquire);
-    while (count != 0) {
-        if (_refCount.compare_exchange_weak(count, count + 1, std::memory_order_acq_rel, std::memory_order_acquire)) {
+    uintptr_t word = _refCount.load(std::memory_order_acquire);
+
+    for (;;) {
+        if (isWeakBlockWord(word)) {
+            return decodeWeakBlock(word)->tryRetainStrong();
+        }
+
+        if (word == 0) {
+            return false;
+        }
+
+        if (_refCount.compare_exchange_weak(word, word + 1, std::memory_order_acquire, std::memory_order_acquire)) {
             return true;
         }
-        // count has been updated with the current value; loop and retry unless it hit 0
     }
-    return false;
 }
 
 uint64_t EntropyObject::classHash() const noexcept {
@@ -109,22 +191,27 @@ void EntropyObject::notifyMemoryFootprintChanged() const noexcept {
 }
 
 WeakControlBlock* EntropyObject::getWeakControlBlock() const {
-    WeakControlBlock* block = _weakBlock.load(std::memory_order_acquire);
-    if (!block) {
-        // Create new block starting with refCount=1 (owned by us)
-        WeakControlBlock* newBlock = new WeakControlBlock(const_cast<EntropyObject*>(this));
+    uintptr_t word = _refCount.load(std::memory_order_acquire);
 
-        WeakControlBlock* expected = nullptr;
-        if (_weakBlock.compare_exchange_strong(expected, newBlock, std::memory_order_acq_rel,
-                                               std::memory_order_acquire)) {
-            block = newBlock;
-        } else {
-            // Race lost, delete ours and use winner's
+    if (isWeakBlockWord(word)) {
+        return decodeWeakBlock(word);
+    }
+
+    WeakControlBlock* newBlock = new WeakControlBlock(const_cast<EntropyObject*>(this));
+
+    for (;;) {
+        newBlock->strong.store(static_cast<uint32_t>(word), std::memory_order_release);
+
+        if (_refCount.compare_exchange_weak(word, encodeWeakBlock(newBlock), std::memory_order_acq_rel,
+                                            std::memory_order_acquire)) {
+            return newBlock;
+        }
+
+        if (isWeakBlockWord(word)) {
             delete newBlock;
-            block = expected;
+            return decodeWeakBlock(word);
         }
     }
-    return block;
 }
 
 }  // namespace EntropyEngine::Core

@@ -37,11 +37,15 @@ FileSink::~FileSink() {
 }
 
 void FileSink::write(const LogEntry& entry) {
-    if (!shouldLog(entry.level)) return;
+    if (!wasAccepted(entry) && !shouldLog(entry.level)) {
+        return;
+    }
 
     std::lock_guard<std::mutex> lock(_mutex);
-    if (!_file.is_open()) return;  // inert sink - see the constructor
-    formatAndWrite(entry);
+
+    if (_file.is_open()) {
+        formatAndWrite(entry);
+    }
 }
 
 void FileSink::flush() {
@@ -50,11 +54,11 @@ void FileSink::flush() {
 }
 
 bool FileSink::shouldLog(LogLevel level) const {
-    return level >= _minLevel;
+    return level >= _minLevel.load(std::memory_order_relaxed);
 }
 
 void FileSink::setMinLevel(LogLevel level) {
-    _minLevel = level;
+    _minLevel.store(level, std::memory_order_relaxed);
 }
 
 bool FileSink::isOpen() const {
@@ -88,7 +92,7 @@ void FileSink::formatAndWrite(const LogEntry& entry) {
     _file << "[" << logLevelToString(entry.level) << "] ";
 
     // Thread ID (optional)
-    if (_showThreadId) {
+    if (_showThreadId.load(std::memory_order_relaxed)) {
         std::ostringstream threadStr;
         threadStr << entry.threadId;
         auto threadIdStr = threadStr.str();
@@ -110,7 +114,7 @@ void FileSink::formatAndWrite(const LogEntry& entry) {
     _file << entry.message;
 
     // Source location (optional, on by default for files)
-    if (_showLocation && entry.location.line() != 0) {
+    if (_showLocation.load(std::memory_order_relaxed) && entry.location.line() != 0) {
         _file << " (" << entry.location.file_name() << ":" << entry.location.line() << ")";
     }
 

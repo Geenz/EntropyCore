@@ -428,18 +428,18 @@ TEST(WorkService, TimedContractEarlierDeadlineRetargets) {
     service.start();
     std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
-    TimedProbe far;
-    auto farHandle = far.arm(group, Clock::now() + std::chrono::seconds(5));
+    TimedProbe farProbe;
+    auto farHandle = farProbe.arm(group, Clock::now() + std::chrono::seconds(5));
     ASSERT_TRUE(farHandle.valid());
     std::this_thread::sleep_for(std::chrono::milliseconds(20));  // let a worker hold the 5 s deadline
 
-    TimedProbe near;
+    TimedProbe nearProbe;
     const auto armedAt = Clock::now();
-    ASSERT_TRUE(near.arm(group, armedAt + std::chrono::milliseconds(50)).valid());
-    ASSERT_TRUE(near.ran.waitFor(std::chrono::milliseconds(2000)))
+    ASSERT_TRUE(nearProbe.arm(group, armedAt + std::chrono::milliseconds(50)).valid());
+    ASSERT_TRUE(nearProbe.ran.waitFor(std::chrono::milliseconds(2000)))
         << "the 50 ms contract waited behind the 5 s deadline";
-    EXPECT_GE(toMs(near.startedAt() - armedAt), 50);  // never early
-    EXPECT_EQ(far.runs.load(), 0);
+    EXPECT_GE(toMs(nearProbe.startedAt() - armedAt), 50);  // never early
+    EXPECT_EQ(farProbe.runs.load(), 0);
 
     EXPECT_EQ(farHandle.unschedule(), ScheduleResult::NotScheduled);
     farHandle.release();

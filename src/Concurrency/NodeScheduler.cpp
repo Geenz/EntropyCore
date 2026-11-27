@@ -16,6 +16,9 @@
 #include "WorkGraph.h"
 #include "WorkGraphEvents.h"
 
+// TEMP zone: remove after load attribution
+#include <tracy/Tracy.hpp>
+
 #ifdef EntropyDarwin
 using std::max;
 using std::min;
@@ -50,8 +53,20 @@ bool NodeScheduler::scheduleNodeImpl(const NodeHandle& node,
         return false;
     }
 
+    {
+        // TEMP zone: remove after load attribution
+        ZoneNamedN(nodeReadyZone, "WorkGraph::nodeReady", true);
+        ZoneTextV(nodeReadyZone, nodeData->name.c_str(), nodeData->name.size());
+    }
+
+    RefObject<WorkContractGroup> group = _contractGroup.lock();
+
+    if (!group) {
+        ENTROPY_LOG_WARNING_CAT("NodeScheduler", "WorkContractGroup is gone; the node takes the no-capacity path");
+    }
+
     // Check capacity
-    if (!hasCapacity()) {
+    if (!group || group->activeCount() >= group->capacity()) {
         if (due) {
             // Timed path: the caller parks the node on the timed capacity queue
             if (_config.enableDebugLogging) {
@@ -74,7 +89,7 @@ bool NodeScheduler::scheduleNodeImpl(const NodeHandle& node,
     auto work = createWorkWrapper(node);
 
     // Create contract with the node's execution type and pinned lane
-    auto handle = _contractGroup->createContract(std::move(work), nodeData->executionType, nodeData->pinnedLane);
+    auto handle = group->createContract(std::move(work), nodeData->executionType, nodeData->pinnedLane);
     if (!handle.valid()) {
         if (due) {
             if (_config.enableDebugLogging) {
@@ -297,6 +312,10 @@ std::function<void()> NodeScheduler::createWorkWrapper(const NodeHandle& node) {
         if (nodeData->state.load(std::memory_order_acquire) == NodeState::Cancelled) {
             return;
         }
+
+        // TEMP zone: remove after load attribution
+        ZoneNamedN(nodeExecZone, "WorkGraph::nodeExec", true);
+        ZoneTextV(nodeExecZone, nodeData->name.c_str(), nodeData->name.size());
 
         // Notify execution starting (check destroyed flag before each callback)
         if (!_destroyed.load(std::memory_order_acquire) && _callbacks.onNodeExecuting) {

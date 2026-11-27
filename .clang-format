@@ -6,18 +6,18 @@ AccessModifierOffset: -4
 InsertNewlineAtEOF: true
 
 
-# Brace breaking: Stroustrup style (functions same line, control same, else cuddled)
+# Brace breaking: every opening brace on its statement line, else/catch cuddled
 BreakBeforeBraces: Custom
 BraceWrapping:
-  AfterCaseLabel: true
-  AfterClass: true
+  AfterCaseLabel: false
+  AfterClass: false
   AfterControlStatement: false # "cuddled" } else {
-  AfterEnum: true
+  AfterEnum: false
   AfterFunction: false # Same line
-  AfterNamespace: true
-  AfterObjCDeclaration: true
-  AfterStruct: true
-  AfterUnion: true
+  AfterNamespace: false
+  AfterObjCDeclaration: false
+  AfterStruct: false
+  AfterUnion: false
   AfterExternBlock: false
   BeforeCatch: false
   BeforeElse: false # Cuddled

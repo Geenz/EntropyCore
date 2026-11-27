@@ -1,0 +1,49 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4aabcff..00f5570 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -36,7 +36,6 @@ endif ()
+ 
+ if (JINJA2CPP_BUILD_SHARED)
+     set(JINJA2CPP_PIC ON)
+-    set(JINJA2CPP_MSVC_RUNTIME_TYPE "/MD")
+ endif ()
+ 
+ if (NOT JINJA2CPP_DEPS_MODE)
+@@ -312,17 +311,10 @@ if(JINJA2CPP_INSTALL)
+             InstallTargets
+         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+-        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/static
++        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+         FILE_SET HEADERS
+     )
+ 
+-    install(
+-        FILES
+-            ${CMAKE_BINARY_DIR}/jinja2cpp.pc
+-        DESTINATION
+-            ${CMAKE_INSTALL_DATAROOTDIR}/pkgconfig
+-    )
+-
+     install(
+         EXPORT
+             InstallTargets
+@@ -339,17 +331,9 @@ if(JINJA2CPP_INSTALL)
+         NO_CHECK_REQUIRED_COMPONENTS_MACRO
+     )
+ 
+-    configure_package_config_file(
+-        cmake/public/jinja2cpp-config-deps-${JINJA2CPP_DEPS_MODE}.cmake.in
+-        ${JINJA2CPP_TMP_CONFIG_PATH}/jinja2cpp-config-deps.cmake
+-        INSTALL_DESTINATION ${JINJA2CPP_TMP_CONFIG_PATH}
+-        NO_CHECK_REQUIRED_COMPONENTS_MACRO
+-    )
+-
+     install(
+         FILES
+             ${CMAKE_CURRENT_BINARY_DIR}/${JINJA2CPP_TMP_CONFIG_PATH}/${LIB_TARGET_NAME}-config.cmake
+-            ${CMAKE_CURRENT_BINARY_DIR}/${JINJA2CPP_TMP_CONFIG_PATH}/${LIB_TARGET_NAME}-config-deps.cmake
+         DESTINATION
+             ${JINJA2CPP_INSTALL_CONFIG_DIR}
+     )

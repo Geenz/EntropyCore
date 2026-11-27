@@ -4,9 +4,15 @@ include(CMakeFindDependencyMacro)
 
 # Find required dependencies
 find_dependency(Boost REQUIRED COMPONENTS type_index)
-find_dependency(efsw CONFIG REQUIRED)
+if(NOT "@CMAKE_SYSTEM_NAME@" STREQUAL "iOS")
+    find_dependency(efsw CONFIG REQUIRED)
+endif()
+find_dependency(Tracy CONFIG REQUIRED)
+find_dependency(unofficial-sodium CONFIG REQUIRED)
 
 # Include the exported targets
 include("${CMAKE_CURRENT_LIST_DIR}/EntropyCoreTargets.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/EntropyReflect.cmake")
+entropy_reflect_import_artifacts(TARGET EntropyCore::Core PREFIX "${PACKAGE_PREFIX_DIR}")
 
 check_required_components(EntropyCore)

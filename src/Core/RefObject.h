@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "../TypeSystem/Annotations.h"
 #include "EntropyObject.h"
 #include "WeakControlBlock.h"
 
@@ -36,6 +37,7 @@ public:
     RefObject() noexcept = default;
 
     // Adopting constructor (default behavior)
+    ENTROPY_FUNCTION(Adopt)
     explicit RefObject(T* ptr) noexcept : _ptr(ptr) {}
 
     // Explicit tag-based constructors to clarify intent
@@ -107,13 +109,11 @@ public:
     // Converting move assignment
     template <class U, class = std::enable_if_t<std::is_base_of_v<T, U>>>
     RefObject& operator=(RefObject<U>&& other) noexcept {
-        if (reinterpret_cast<void*>(_ptr) != reinterpret_cast<void*>(other.get())) {
-            if (_ptr) _ptr->release();
-            _ptr = static_cast<T*>(other.detach());
-        } else {
-            // Same underlying pointer, just detach source
-            (void)other.detach();
+        if (_ptr) {
+            _ptr->release();
         }
+
+        _ptr = static_cast<T*>(other.detach());
         return *this;
     }
 
@@ -159,35 +159,32 @@ public:
 };
 
 /**
- * @brief Non-owning weak reference to an EntropyObject with generation validation
+ * @brief Non-owning weak reference to an EntropyObject, guarded by a control block
  *
- * WeakRef stores a pointer and the object's handle generation at construction time.
- * Use lock() to safely acquire a strong RefObject reference - returns empty if the
- * object has been destroyed or if the slot has been reused for a different object.
+ * The first WeakRef to an object moves its strong count into a WeakControlBlock shared by every WeakRef to it.
+ * lock() takes a strong reference only while that count is nonzero, so it never returns a destroyed object, and a
+ * new object at a reused address never revives an old WeakRef.
  *
- * Generation validation prevents the memory-reuse problem: if the original object
- * is destroyed and a new object is allocated at the same address, lock() will
- * detect the generation mismatch and return empty instead of the wrong object.
+ * Bindings expose construction, copying, lock(), expired() and reset() as ordinary methods. Name each exported
+ * specialization with an annotated alias. The binding owns the WeakRef value; only a successful lock owns a
+ * strong reference to the target. tryLock() remains a native diagnostic API.
  *
- * @note For full protection, the referenced object should be handle-stamped by
- * a service/pool using HandleSlotOps::stamp(). Non-stamped objects (generation 0)
- * fall back to refcount-only validation.
+ * A WeakRef also works for stack, member, unique_ptr and static objects: once their destructor has run, expired()
+ * is true and lock() is empty. Calling lock() while such an object's destructor is running is undefined.
  *
  * @code
- * RefObject<Mesh> mesh = meshService->createMesh();  // Stamped with generation
+ * RefObject<Mesh> mesh = meshService->createMesh();
  * WeakRef<Mesh> weak = mesh;
  *
  * // Later, safely try to use:
  * if (auto locked = weak.lock()) {
- *     locked->render();  // Safe - validated by generation + refcount
- * } // else: mesh was destroyed or slot reused
+ *     locked->render();  // Safe: locked holds a strong reference
+ * } // else: mesh was destroyed
+ * WeakRef<Mesh>::LockResult result = weak.tryLock();  // result.status: Locked, Empty or Expired
  * @endcode
  */
-/**
- * @brief Weak reference to an EntropyObject, safely guarded by a control block
- */
 template <typename T>
-class WeakRef
+class ENTROPY_CLASS() WeakRef
 {
     static_assert(std::is_base_of_v<EntropyObject, T>, "T must derive from EntropyObject");
 
@@ -195,6 +192,7 @@ class WeakRef
     T* _ptr = nullptr;  // Stored pointer to handle virtual offsets correctly without RTTI
 
 public:
+    ENTROPY_FUNCTION()
     WeakRef() noexcept = default;
 
     /// Construct from raw pointer (acquires weak block)
@@ -206,6 +204,7 @@ public:
     }
 
     /// Construct from RefObject
+    ENTROPY_FUNCTION()
     WeakRef(const RefObject<T>& ref) noexcept : WeakRef(ref.get()) {}
 
     /// Construct from derived RefObject
@@ -216,6 +215,7 @@ public:
         reset();
     }
 
+    ENTROPY_FUNCTION()
     WeakRef(const WeakRef& other) noexcept : _block(other._block), _ptr(other._ptr) {
         if (_block) _block->retain();
     }
@@ -256,7 +256,15 @@ public:
     /// Assign from derived RefObject
     template <class U, class = std::enable_if_t<std::is_base_of_v<T, U>>>
     WeakRef& operator=(const RefObject<U>& ref) noexcept {
-        return operator=(RefObject<T>(ref));
+        reset();
+        _ptr = static_cast<T*>(ref.get());
+
+        if (_ptr) {
+            _block = _ptr->getWeakControlBlock();
+            _block->retain();
+        }
+
+        return *this;
     }
 
     /// Clear the reference. Needed so `weak = {}` resolves unambiguously to this
@@ -266,33 +274,50 @@ public:
         return *this;
     }
 
+    /// tryLock()'s answer: Locked (ref holds the object), Empty (no object referenced) or Expired (the object died).
+    struct LockResult {
+        enum class Status {
+            Locked,
+            Empty,
+            Expired
+        } status = Status::Empty;
+        RefObject<T> ref;
+    };
+
+    /// Like lock(), and says why it failed: Empty when this WeakRef holds no object, Expired once the object died.
+    [[nodiscard]] LockResult tryLock() const noexcept {
+        if (!_block || !_ptr) {
+            return LockResult{};
+        }
+
+        if (!_block->tryRetainStrong()) {
+            return LockResult{LockResult::Status::Expired, RefObject<T>()};
+        }
+
+        return LockResult{LockResult::Status::Locked, RefObject<T>(adopt, _ptr)};
+    }
+
     /**
      * @brief Attempt to acquire a strong reference
      *
      * Safely checks if the object is still alive using the control block.
      * @return RefObject<T> if successful, empty RefObject if expired
      */
+    ENTROPY_FUNCTION()
     [[nodiscard]] RefObject<T> lock() const noexcept {
-        if (!_block || !_ptr) return {};
-
-        std::lock_guard<std::mutex> lock(_block->mutex);
-        if (_block->object) {
-            // Object is alive and we hold the lock, so it can't die while we tryRetain
-            // We use the stored _ptr which has the correct offset for T*
-            // But we must call tryRetain on the block's object (EntropyObject*)
-            if (_block->object->tryRetain()) {
-                return RefObject<T>(adopt, _ptr);
-            }
-        }
-        return {};
+        return tryLock().ref;
     }
 
+    ENTROPY_FUNCTION()
     [[nodiscard]] bool expired() const noexcept {
-        if (!_block) return true;
-        std::lock_guard<std::mutex> lock(_block->mutex);
-        return _block->object == nullptr || _block->object->refCount() == 0;
+        if (!_block) {
+            return true;
+        }
+
+        return _block->strong.load(std::memory_order_acquire) == 0;
     }
 
+    ENTROPY_FUNCTION()
     void reset() noexcept {
         if (_block) {
             _block->release();
@@ -310,11 +335,12 @@ public:
 };
 
 template <typename T, typename... Args>
+ENTROPY_FUNCTION()
 [[nodiscard]] RefObject<T> makeRef(Args&&... args) {
     T* ptr = new T(std::forward<Args>(args)...);
     if (EntropyObjectMemoryHooks::onAlloc) {
         // Pass actual class name for tracking visibility
-        EntropyObjectMemoryHooks::onAlloc(ptr, sizeof(T), ptr->className());
+        EntropyObjectMemoryHooks::onAlloc(static_cast<EntropyObject*>(ptr), sizeof(T), ptr->className());
     }
     return RefObject<T>(ptr);
 }

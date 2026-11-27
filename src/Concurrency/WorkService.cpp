@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <format>
 #include <limits>
 #include <optional>
 #include <utility>
@@ -13,7 +14,9 @@
 #include <tracy/Tracy.hpp>  // main-thread work-queue profiling (the per-frame "gap")
 
 #include "../Debug/CpuZoneProfiler.h"  // headless `cpu.zones` mirror
+#include "../Logging/Logger.h"
 #include "AdaptiveRankingScheduler.h"
+#include "TimerResolution.h"
 #include "WorkContractGroup.h"
 #include "WorkGraph.h"
 
@@ -32,6 +35,9 @@ static constexpr auto NO_DEADLINE = std::chrono::steady_clock::time_point::max()
 
 /// _parkDeadlineNs while no parked worker waits for a shared due time.
 static constexpr int64_t NO_PARK_DEADLINE = std::numeric_limits<int64_t>::max();
+
+/// How long the raised timer resolution outlives the last timed wait before an idle pool drops it.
+static constexpr auto TIMER_RESOLUTION_GRACE = std::chrono::seconds(1);
 
 WorkService::WorkService(Config config, std::unique_ptr<IWorkScheduler> scheduler) : _config(config) {
     // Always clamp to a range of 1 to hardware concurrency.
@@ -97,6 +103,20 @@ void WorkService::waitForStop() {
     for (auto& thread : _threads) {
         if (thread.joinable()) {
             thread.join();
+        }
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(_workAvailableMutex);
+
+        if (_timerResolutionHeld) {
+            releaseTimerResolution(_timerResolutionGranted);
+            _timerResolutionHeld = false;
+
+            if (_timerResolutionGranted > std::chrono::nanoseconds::zero()) {
+                ENTROPY_LOG_DEBUG(std::format("WorkService: timer resolution {} ns dropped at stop",
+                                              _timerResolutionGranted.count()));
+            }
         }
     }
 
@@ -393,6 +413,7 @@ bool WorkService::parkUntilWork(const std::stop_token& token, LaneWake& wake, ui
         }
     }
     const bool timed = deadline != NO_DEADLINE;
+    const bool sawDueTime = pinnedDue != NO_DEADLINE || sharedDue != NO_DEADLINE;
 
     const uint64_t laneBit = stThreadId < 64 ? (uint64_t(1) << stThreadId) : 0;
     wake.parked.store(1, std::memory_order_seq_cst);
@@ -405,8 +426,39 @@ bool WorkService::parkUntilWork(const std::stop_token& token, LaneWake& wake, ui
             return tryConsumeWakeToken() || wake.seq.load(std::memory_order_seq_cst) != wakeSnapshot ||
                    token.stop_requested();
         };
+
         if (timed) {
+            if (!_timerResolutionHeld) {
+                _timerResolutionGranted = requestTimerResolution(std::chrono::nanoseconds(_config.timerResolution));
+                _timerResolutionHeld = true;
+
+                if (_timerResolutionGranted > std::chrono::nanoseconds::zero()) {
+                    ENTROPY_LOG_DEBUG(
+                        std::format("WorkService: timer resolution raised to {} ns", _timerResolutionGranted.count()));
+                }
+            }
+
+            ++_timedWaiters;
             _workAvailableCV.wait_until(lock, deadline, woken);
+            _lastTimedWait = std::chrono::steady_clock::now();
+            --_timedWaiters;
+        } else if (!sawDueTime && _timerResolutionHeld && _timedWaiters == 0) {
+            // No timed work left: hold the resolution until the grace period ends, then drop it.
+            const auto graceEnd = _lastTimedWait + TIMER_RESOLUTION_GRACE;
+
+            if (std::chrono::steady_clock::now() >= graceEnd) {
+                releaseTimerResolution(_timerResolutionGranted);
+                _timerResolutionHeld = false;
+
+                if (_timerResolutionGranted > std::chrono::nanoseconds::zero()) {
+                    ENTROPY_LOG_DEBUG(
+                        std::format("WorkService: timer resolution {} ns dropped", _timerResolutionGranted.count()));
+                }
+
+                _workAvailableCV.wait(lock, woken);
+            } else {
+                _workAvailableCV.wait_until(lock, graceEnd, woken);
+            }
         } else {
             _workAvailableCV.wait(lock, woken);
         }
@@ -525,8 +577,38 @@ void WorkService::waitForMainThreadWork(uint64_t snapshot, std::optional<std::ch
     {
         std::unique_lock<std::mutex> lock(_workAvailableMutex);
         auto woken = [this, snapshot]() { return _mainThreadWake.seq.load(std::memory_order_seq_cst) != snapshot; };
+
         if (deadline) {
+            if (!_timerResolutionHeld) {
+                _timerResolutionGranted = requestTimerResolution(std::chrono::nanoseconds(_config.timerResolution));
+                _timerResolutionHeld = true;
+
+                if (_timerResolutionGranted > std::chrono::nanoseconds::zero()) {
+                    ENTROPY_LOG_DEBUG(
+                        std::format("WorkService: timer resolution raised to {} ns", _timerResolutionGranted.count()));
+                }
+            }
+
+            ++_timedWaiters;
             _mainThreadWorkCV.wait_until(lock, *deadline, woken);
+            _lastTimedWait = std::chrono::steady_clock::now();
+            --_timedWaiters;
+        } else if (_timerResolutionHeld && _timedWaiters == 0) {
+            const auto graceEnd = _lastTimedWait + TIMER_RESOLUTION_GRACE;
+
+            if (std::chrono::steady_clock::now() >= graceEnd) {
+                releaseTimerResolution(_timerResolutionGranted);
+                _timerResolutionHeld = false;
+
+                if (_timerResolutionGranted > std::chrono::nanoseconds::zero()) {
+                    ENTROPY_LOG_DEBUG(
+                        std::format("WorkService: timer resolution {} ns dropped", _timerResolutionGranted.count()));
+                }
+
+                _mainThreadWorkCV.wait(lock, woken);
+            } else {
+                _mainThreadWorkCV.wait_until(lock, graceEnd, woken);
+            }
         } else {
             _mainThreadWorkCV.wait(lock, woken);
         }

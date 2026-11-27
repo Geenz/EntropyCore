@@ -42,8 +42,6 @@ Inherit from `EntropyService` and implement the lifecycle hooks.
 
 class PhysicsService : public EntropyService {
 public:
-    ENTROPY_REGISTER_TYPE(PhysicsService);
-
     // Identity
     const char* id() const override { return "com.entropy.physics"; }
     const char* name() const override { return "Physics Service"; }

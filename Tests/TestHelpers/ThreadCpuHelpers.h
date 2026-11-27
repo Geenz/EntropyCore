@@ -21,6 +21,7 @@
 #if defined(_WIN32)
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <tlhelp32.h>
 #else
 #include <time.h>
 #endif
@@ -141,6 +142,75 @@ inline size_t processThreadCount() {
         }
         closedir(dir);
     }
+    return count;
+}
+
+/// Kernel thread ids of every thread in this process (entries in /proc/self/task).
+inline std::vector<uint64_t> processThreadIds() {
+    std::vector<uint64_t> threadIds;
+
+    if (DIR* dir = opendir("/proc/self/task")) {
+        while (dirent* entry = readdir(dir)) {
+            if (entry->d_name[0] != '.') {
+                threadIds.push_back(std::stoull(entry->d_name));
+            }
+        }
+
+        closedir(dir);
+    }
+
+    return threadIds;
+}
+#endif
+
+#if defined(_WIN32)
+/// Thread ids of every thread in this process (a Toolhelp thread snapshot).
+inline std::vector<uint64_t> processThreadIds() {
+    std::vector<uint64_t> threadIds;
+    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+
+    if (snapshot == INVALID_HANDLE_VALUE) {
+        return threadIds;
+    }
+
+    const DWORD processId = GetCurrentProcessId();
+    THREADENTRY32 entry{};
+    entry.dwSize = sizeof(entry);
+
+    if (Thread32First(snapshot, &entry)) {
+        do {
+            if (entry.th32OwnerProcessID == processId) {
+                threadIds.push_back(entry.th32ThreadID);
+            }
+        } while (Thread32Next(snapshot, &entry));
+    }
+
+    CloseHandle(snapshot);
+    return threadIds;
+}
+
+/// Number of threads in this process (a Toolhelp thread snapshot).
+inline size_t processThreadCount() {
+    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+
+    if (snapshot == INVALID_HANDLE_VALUE) {
+        return 0;
+    }
+
+    size_t count = 0;
+    const DWORD processId = GetCurrentProcessId();
+    THREADENTRY32 entry{};
+    entry.dwSize = sizeof(entry);
+
+    if (Thread32First(snapshot, &entry)) {
+        do {
+            if (entry.th32OwnerProcessID == processId) {
+                ++count;
+            }
+        } while (Thread32Next(snapshot, &entry));
+    }
+
+    CloseHandle(snapshot);
     return count;
 }
 #endif

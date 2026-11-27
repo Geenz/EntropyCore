@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "name": "fixture",
+  "records": [
+    {
+      "qualified": "fixture::FloatBox",
+      "declaration": "record:fixture::Box",
+      "id": "e7fe18c32fa3bde5",
+      "fields": [
+        {
+          "name": "value",
+          "type": "float",
+          "canonical_type": "float"
+        }
+      ],
+      "virtuals": []
+    },
+    {
+      "qualified": "fixture::IntBox",
+      "declaration": "record:fixture::Box",
+      "id": "95ac2260942dca38",
+      "fields": [
+        {
+          "name": "value",
+          "type": "int",
+          "canonical_type": "int"
+        }
+      ],
+      "virtuals": []
+    },
+    {
+      "qualified": "fixture::Plain",
+      "declaration": "record:fixture::Plain",
+      "id": "d3ac25caeb8bdb72",
+      "fields": [
+        {
+          "name": "count",
+          "type": "int",
+          "canonical_type": "int"
+        }
+      ],
+      "virtuals": []
+    }
+  ],
+  "functions": [],
+  "enums": []
+}
